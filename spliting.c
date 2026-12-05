@@ -1,0 +1,73 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   spliting.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 16:19:35 by mouabous          #+#    #+#             */
+/*   Updated: 2026/12/05 13:08:02 by mouabous         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+static char	*ft_alloc_word(char const *s, int *i)
+{
+	int		len;
+	int		k;
+	char	*word;
+
+	len = ft_word_len(s, *i);
+	word = malloc(len + 1);
+	if (!word)
+		return (NULL);
+	k = 0;
+	while (s[*i] && !ft_isspace(s[*i]))
+	{
+		word[k] = s[*i];
+		(*i)++;
+		k++;
+	}
+	word[k] = '\0';
+	return (word);
+}
+
+static char	**ft_free_all(char **copy, int j)
+{
+	while (j > 0)
+	{
+		j--;
+		free(copy[j]);
+	}
+	free(copy);
+	return (NULL);
+}
+
+char	**ft_spliit(char const *s)
+{
+	int		i;
+	int		j;
+	char	**copy;
+
+	if (!s)
+		return (NULL);
+	copy = malloc((ft_word_count(s) + 1) * sizeof(char *));
+	if (!copy)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (s[i])
+	{
+		while (s[i] && ft_isspace(s[i]))
+			i++;
+		if (s[i] == '\0')
+			break ;
+		copy[j] = ft_alloc_word(s, &i);
+		if (!copy[j])
+			return (ft_free_all(copy, j));
+		j++;
+	}
+	copy[j] = NULL;
+	return (copy);
+}

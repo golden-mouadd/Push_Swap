@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder_counter.c                                 :+:      :+:    :+:   */
+/*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:54:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/02 12:38:25 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:35:20 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,12 @@ size_t  mistake_counter(int *stackA ,size_t size)
             {
                 if(stackA[start] > stackA[compared])
                     mistake++;
-                    
             compared++;   
             }
         start++;
     }
     return mistake;
 }
-
 size_t total_pairs_counter(size_t size)
 {
     size_t n = size - 1;
@@ -43,6 +41,7 @@ size_t total_pairs_counter(size_t size)
     
     return total_pairs;
 }
+
 float disorder_count(int *stackA,size_t size)
 {
     size_t mistake ;
