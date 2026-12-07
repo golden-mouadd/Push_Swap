@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:39 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/05 15:11:20 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/06 15:37:16 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,28 @@ size_t	ft_word_len(char const *s, int i)
 		n++;
 	}
 	return (n);
+}
+
+int	ft_check_int(long n)
+{
+	if (n > INT_MAX || n < INT_MIN)
+		return (-1);
+	return (1);
+}
+long	ft_atol(char *str)
+{
+	long	n;
+	int		sign;
+
+	n = 0;
+	sign = 1;
+	if (*str == '-' || *str == '+')
+	{
+		if (*str == '-')
+			sign = -1;
+		str++;
+	}
+	while (*str)
+		n = n * 10 + (*str++ - '0');
+	return (n * sign);
 }
