@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/07 17:57:55 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/07 19:06:06 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ typedef struct s_stack
 // first value:  node->next = node; node->prev = node; top = node;
 // other values: link between top->prev (the last) and top.
 
+t_stack	            *stack_init(tt_list *numbers);
 tt_list				*parsing(int ac, char **av);
 char				**ft_spliit(char const *s);
 size_t				ft_word_count(char const *s);
@@ -72,5 +73,3 @@ t_stack				*stack_init(tt_list *numbers);
 void				free_stacks(t_stack *stack);
 
 #endif
-
-// flags && dublicate
