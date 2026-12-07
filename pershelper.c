@@ -6,14 +6,14 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:33:21 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/05 16:40:26 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:43:35 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 
-static int	is_dup(int *tab, int size)
+ int	is_dup(int *tab, int size)
 {
 	int	i;
 	int	j;
@@ -32,7 +32,7 @@ static int	is_dup(int *tab, int size)
 	}
 	return (1);
 }
-static int ft_check_number(char *str)
+int ft_check_number(char *str)
 {
 	int	j;
 	int	ra9m;
@@ -85,3 +85,19 @@ int argument_checker(int ac, char **av)
 	return (i);
 }
 
+int ft_checkdup(tt_list *head)
+{
+	tt_list *tmp;
+	while(head)
+	{
+		tmp = head->next;
+		while(tmp)
+		{
+			if(head->content == tmp->content )
+				return -1;
+			tmp = tmp->next;
+		}
+		head = head->next;
+	}
+	return 1;
+}

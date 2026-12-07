@@ -6,13 +6,13 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/07 14:11:46 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/07 14:13:30 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int ft_count_arguments(int ac, char **av)
+ int ft_count_arguments(int ac, char **av)
 {
     int i;
     int len;
@@ -23,7 +23,7 @@ static int ft_count_arguments(int ac, char **av)
         len += ft_word_count(av[i++]);
     return (len);
 }
-static char **ft_collect_arguments(int ac, char **av, int len)
+ char **ft_collect_arguments(int ac, char **av, int len)
 {
     char **kk;
     char **tmp;
@@ -49,38 +49,41 @@ static char **ft_collect_arguments(int ac, char **av, int len)
     kk[j] = NULL;
     return (kk);
 }
-static t_list *ft_create_list(char **kk)
+
+tt_list *ft_create_list(char **kk)
 {
-    t_list *qq;
-    t_list *last;
-    t_list *new;
-    int j;
+    tt_list *qq;
+    tt_list *last;
+    tt_list *new;
+    int     j;
 
     j = 0;
     qq = NULL;
     last = NULL;
     while (kk[j])
     {
-        new = malloc(sizeof(t_list));
+        new = malloc(sizeof(tt_list));
         if (!new)
-            return (NULL);
+            return (free_list(qq), free_split(kk), NULL);
+        if (ft_check_int(ft_atol(kk[j])) == -1)
+        {
+            free(new);
+            return (free_list(qq),free_split(kk), NULL);
+        }
         new->content = ft_atoi(kk[j]);
         new->next = NULL;
-        if (!qq)
-            qq = new;
-        else
-            last->next = new;
-        last = new;
-        free(kk[j++]);
+        ft_append(&qq, &last, new);
+        j++;
     }
-    free(kk);
+    free_split(kk);
     return (qq);
 }
-t_list *valid_arguments(int ac, char **av)
+
+tt_list *parsing(int ac, char **av)
 {
     int len;
     char **kk;
-    t_list *qq;
+    tt_list *qq;
 
     if (argument_checker(ac, av) == -1)
         exit(1);
@@ -89,5 +92,7 @@ t_list *valid_arguments(int ac, char **av)
     if (!kk)
         exit(1);
     qq = ft_create_list(kk);
+    if(ft_checkdup(qq) == -1)
+        exit(1);
     return (qq);
 }

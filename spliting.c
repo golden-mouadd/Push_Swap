@@ -6,13 +6,22 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:19:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/05 13:08:02 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:55:18 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static char	*ft_alloc_word(char const *s, int *i)
+void	ft_append(tt_list **head, tt_list **tail, tt_list *buf)
+{
+	if (!*head)
+		*head = buf;
+	else
+		(*tail)->next = buf;
+	*tail = buf;
+}
+
+ char	*ft_alloc_word(char const *s, int *i)
 {
 	int		len;
 	int		k;
@@ -33,7 +42,7 @@ static char	*ft_alloc_word(char const *s, int *i)
 	return (word);
 }
 
-static char	**ft_free_all(char **copy, int j)
+ char	**ft_free_all(char **copy, int j)
 {
 	while (j > 0)
 	{
