@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	tt_list *n;
+	tt_list	*n;
+	int		i;
 
-	int i ;
-	n = parsing(ac,av);
+	n = parsing(ac, av);
 	i = 0;
-	while(n)
+	while (n)
 	{
-		printf("tab[%d] = %d\n" ,i, n->content);
+		printf("tab[%d] = %d\n", i, n->content);
 		i++;
 		n = n->next;
 	}
-	return 0;
+	return (0);
 }

@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>push_swap · stack lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #11182a;
+      --line: #26324a;
+      --muted: #8c9ab4;
+      --text: #edf3ff;
+      --cyan: #45d6d0;
+      --blue: #708cff;
+      --pink: #f27cab;
+      --green: #70dfa3;
+      --amber: #ffca75;
+      --radius: 16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% -18%, #1a2b48 0, var(--bg) 58%);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app { max-width: 1480px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 42px) 36px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
+    h1 { margin: 7px 0 7px; font-size: clamp(26px, 4vw, 40px); letter-spacing: -.045em; }
+    .subtitle { color: var(--muted); margin: 0; max-width: 700px; line-height: 1.55; font-size: 14px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #10182a; border-radius: 999px; padding: 9px 13px; color: #b6c4dc; white-space: nowrap; font-size: 12px; }
+    .status i { width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px #70dfa388; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+    .main-column, .side-column { display: grid; gap: 18px; min-width: 0; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #121a2d, #0f1627); box-shadow: 0 14px 35px #02061133; }
+    .card-pad { padding: 18px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .section-head h2, .section-head h3 { margin: 0; font-size: 14px; letter-spacing: .01em; }
+    .section-head small { color: var(--muted); font-size: 11px; }
+    .controls-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 18px; align-items: center; }
+    .control label { display: flex; justify-content: space-between; gap: 12px; color: #bac6db; font-size: 12px; margin-bottom: 9px; }
+    .control output { color: var(--cyan); font-variant-numeric: tabular-nums; font-weight: 800; }
+    input[type="range"] { accent-color: var(--cyan); width: 100%; cursor: pointer; }
+    .control input[type="number"] { width: 100%; border: 1px solid var(--line); border-radius: 9px; background: #0b1221; color: var(--text); padding: 9px 10px; outline: none; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .control input[type="number"]:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #45d6d01a; }
+    .btn, .algo-btn, .op-btn {
+      border: 1px solid var(--line); background: #18233a; border-radius: 10px; padding: 9px 12px; cursor: pointer;
+      transition: transform .15s, border-color .15s, background .15s; font-size: 12px; font-weight: 700;
+    }
+    .btn:hover, .algo-btn:hover, .op-btn:hover { border-color: #506282; background: #202e49; transform: translateY(-1px); }
+    .btn:disabled, .algo-btn:disabled { opacity: .43; cursor: not-allowed; transform: none; }
+    .btn-primary { color: #07151a; background: var(--cyan); border-color: var(--cyan); }
+    .btn-primary:hover { color: #07151a; background: #71ebe2; border-color: #71ebe2; }
+    .input-row { display: flex; gap: 8px; margin-top: 15px; }
+    .text-input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: #0b1221; color: var(--text); padding: 10px 12px; outline: none; font-size: 12px; }
+    .text-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px #45d6d01a; }
+    .hint { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+    .algo-categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .algo-category { min-width: 0; border: 1px solid #26334b; border-radius: 12px; background: #0e1627; padding: 11px; }
+    .algo-category h3 { margin: 0 0 9px; color: var(--cyan); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .algorithms { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .algo-btn { padding: 12px; text-align: left; min-height: 78px; background: #141d31; }
+    .algo-btn strong { display: block; font-size: 12px; margin-bottom: 5px; }
+    .algo-btn span { color: var(--muted); font-size: 10px; line-height: 1.4; font-weight: 500; }
+    .algo-btn.active { border-color: var(--cyan); box-shadow: inset 0 0 0 1px #45d6d033; background: #152938; }
+    .algo-btn[data-algo="radix"].active { border-color: var(--blue); box-shadow: inset 0 0 0 1px #708cff33; }
+    .algo-btn[data-algo="chunks"].active { border-color: var(--pink); box-shadow: inset 0 0 0 1px #f27cab33; }
+    .compare-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .compare-tools .hint { margin: 0; }
+    .comparison { margin-top: 12px; border: 1px solid #26334b; border-radius: 10px; overflow: hidden; }
+    .comparison[hidden] { display: none; }
+    .comparison-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 11px; border-bottom: 1px solid #26334b; font-size: 11px; }
+    .comparison-row:last-child { border-bottom: 0; }
+    .comparison-row.active { background: #152938; }
+    .comparison-name { color: #dce7fa; font-weight: 700; }
+    .comparison-count { color: var(--cyan); font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .comparison-use { padding: 5px 8px; font-size: 10px; }
+    .algo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .algo-top h2 { margin: 0; font-size: 14px; }
+    .algo-top span { color: var(--muted); font-size: 11px; }
+    .stacks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stack-panel { min-width: 0; overflow: hidden; border: 1px solid #26334c; border-radius: 13px; background: #0b1221; }
+    .stack-title { display: flex; justify-content: space-between; align-items: center; padding: 11px 13px; border-bottom: 1px solid #202b40; color: #dce7fa; font-weight: 800; font-size: 12px; }
+    .stack-title .count { color: var(--muted); font-size: 10px; font-weight: 600; }
+    .stack-view { position: relative; height: 270px; display: flex; align-items: end; justify-content: center; gap: 3px; padding: 18px 10px 20px; overflow: hidden; }
+    .stack-view.compact-values { height: min(65vh, 560px); min-height: 360px; display: flex; flex-wrap: nowrap; align-items: flex-end; justify-content: flex-start; gap: 1px; padding: 25px 9px 20px; overflow-x: auto; overflow-y: hidden; }
+    .stack-view.compact-values::after { content: none; }
+    .large-stack .layout { grid-template-columns: 1fr; }
+    .large-stack .stacks { grid-template-columns: 1fr; }
+    .bar-cell { position: relative; display: flex; flex: 1 0 4px; width: 4px; min-width: 4px; height: 100%; align-items: flex-end; justify-content: center; padding: 0; }
+    .stack-view.compact-values .bar { width: 100%; min-width: 0; max-width: none; flex: none; border-radius: 2px 2px 0 0; }
+    .stack-view.compact-values .bar-label { top: -14px; font-size: 8px; }
+    .stack-view.compact-values.hide-values .bar-label { display: none; }
+    .stack-view.compact-values.hide-values .bar:hover { z-index: 3; }
+    .stack-view.compact-values.hide-values .bar:hover .bar-label { display: block; padding: 2px 3px; border-radius: 3px; background: #0b1221; font-size: 9px; }
+    .stack-view::before { content: "TOP"; position: absolute; top: 9px; left: 12px; color: #65738e; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+    .stack-view::after { content: "BOTTOM"; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); color: #65738e; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+    .bar { position: relative; min-width: 3px; max-width: 22px; flex: 1 1 10px; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #55dcd2, #218e9a); transition: height .2s ease, background .2s ease; box-shadow: 0 0 12px #45d6d01c; }
+    .stack-b .bar { background: linear-gradient(180deg, #8b9cff, #596cc2); box-shadow: 0 0 12px #708cff1c; }
+    .bar.top { outline: 2px solid #fff; outline-offset: 2px; z-index: 1; }
+    .bar-label { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); color: #e5eeff; font-size: 9px; font-weight: 750; text-shadow: 0 1px 5px #000; white-space: nowrap; }
+    .empty-stack { position: absolute; inset: 0; display: grid; place-items: center; color: #65738e; font-size: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; }
+    .stat { border: 1px solid #26334b; border-radius: 10px; background: #10182a; padding: 10px 11px; min-width: 0; }
+    .stat span { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 5px; }
+    .stat strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+    .disorder-wrap { display: flex; align-items: center; gap: 10px; }
+    .meter { height: 5px; flex: 1; background: #29364d; border-radius: 9px; overflow: hidden; }
+    .meter > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--amber), var(--pink)); border-radius: inherit; transition: width .2s; }
+    .playback { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .playback .spacer { flex: 1; }
+    .progress { height: 4px; background: #243049; border-radius: 5px; margin-top: 15px; overflow: hidden; }
+    .progress i { display: block; width: 0; height: 100%; background: var(--cyan); transition: width .1s; }
+    .seek-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 7px; color: var(--muted); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .seek-control input { margin: 0; }
+    .trace-import { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 14px; }
+    .trace-import textarea { min-height: 62px; resize: vertical; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .operation-line { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: 11px; min-height: 20px; font-size: 11px; color: var(--muted); }
+    .operation-line strong { color: var(--cyan); font-size: 13px; }
+    .log { max-height: 213px; overflow: auto; display: flex; align-content: flex-start; flex-wrap: wrap; gap: 5px; padding: 2px 1px; }
+    .log-token { color: #b8c5dc; background: #18243a; border: 1px solid #293751; padding: 4px 7px; border-radius: 6px; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    button.log-token { cursor: pointer; }
+    button.log-token:hover { border-color: var(--cyan); color: var(--text); }
+    button.log-token:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .log-token.current { color: #0b1720; background: var(--cyan); border-color: var(--cyan); font-weight: 900; }
+    .log-empty { color: #73819c; font-size: 11px; }
+    .breakdown { margin-top: 12px; border: 1px solid #26334b; border-radius: 9px; background: #0e1627; }
+    .breakdown summary { padding: 9px 11px; color: #b7c5dc; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 7px; padding: 0 10px 10px; }
+    .breakdown-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; color: var(--muted); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .breakdown-item code { color: #dce7fa; font: inherit; }
+    .breakdown-item strong { color: var(--cyan); font-weight: 700; }
+    .breakdown-meter { height: 3px; border-radius: 4px; background: #27344a; overflow: hidden; }
+    .breakdown-meter i { display: block; width: 0; height: 100%; background: var(--blue); }
+    .op-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .op-btn { padding: 8px 4px; font: 700 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .op-btn.push { color: var(--amber); }
+    .op-btn.rotate { color: #9fb0ff; }
+    .notes { display: grid; gap: 11px; }
+    .note { border-left: 2px solid var(--cyan); padding-left: 10px; }
+    .note:nth-child(2) { border-color: var(--blue); }
+    .note:nth-child(3) { border-color: var(--pink); }
+    .note strong { display: block; font-size: 11px; margin-bottom: 4px; }
+    .note p { color: var(--muted); font-size: 10px; line-height: 1.5; margin: 0; }
+    .keyboard { color: #8492aa; font-size: 10px; line-height: 1.6; margin-top: 11px; }
+    kbd { border: 1px solid #34415a; border-radius: 4px; background: #19243a; color: #bfcce0; padding: 1px 4px; font: inherit; }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; border: 1px solid #3b5068; border-radius: 10px; background: #17243a; box-shadow: 0 8px 30px #0008; padding: 10px 14px; color: #e8f4ff; font-size: 12px; transition: .2s; z-index: 5; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    @media (max-width: 950px) { .layout { grid-template-columns: 1fr; } .side-column { grid-template-columns: 1fr 1fr; align-items: start; } }
+    @media (max-width: 640px) {
+      .app { padding: 20px 12px 28px; } header { flex-direction: column; }
+      .controls-grid { grid-template-columns: 1fr 1fr; } .controls-grid .control:last-child { grid-column: 1 / -1; }
+      .algo-categories { grid-template-columns: 1fr; } .algo-btn { min-height: auto; }
+      .stack-view { height: 220px; gap: 2px; padding-inline: 5px; }
+      .bar-label { font-size: 7px; } .stats { grid-template-columns: repeat(2, 1fr); }
+      .side-column { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <div class="eyebrow">Push Swap · interactive lab</div>
+        <h1>See every move.</h1>
+        <p class="subtitle">Two stacks, the full instruction set, several size-matched sorting strategies, and a live move counter. Generate an input, choose an algorithm, then step through its exact operation trace.</p>
+      </div>
+      <div class="status"><i></i><span id="statusText">Ready · stacks are independent</span></div>
+    </header>
+
+    <div class="layout">
+      <section class="main-column">
+        <section class="card card-pad" aria-label="Input controls">
+          <div class="section-head"><h2>01 / Build a stack</h2><small>Unique integers · top left · scroll horizontally · hover bars for values</small></div>
+          <div class="controls-grid">
+            <div class="control"><label for="sizeInput">Stack size <output id="sizeValue">24</output></label><input id="sizeInput" type="number" min="2" max="1000" step="1" value="24" inputmode="numeric" aria-label="Stack size, from 2 to 1,000"></div>
+            <div class="control"><label for="disorderSlider">Target disorder <output id="disorderValue">50%</output></label><input id="disorderSlider" type="range" min="0" max="100" value="50"></div>
+            <div class="control"><label for="variationSlider">Shuffle variation <output id="variationValue">75%</output></label><input id="variationSlider" type="range" min="0" max="100" value="75"></div>
+          </div>
+          <div class="input-row">
+            <input id="customInput" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="Or enter values: 42, -7, 18, 0, 5">
+            <button id="loadInput" class="btn" type="button">Load values</button>
+            <button id="shuffleBtn" class="btn btn-primary" type="button">↻ Shuffle</button>
+            <button id="copyInputBtn" class="btn" type="button">Copy input</button>
+          </div>
+          <p class="hint">Target disorder is the inversion percentage (0% sorted → 100% reverse). Shuffle creates a different stack with that exact disorder; variation changes how the inversions are distributed. Copy input to test it with your push_swap program.</p>
+        </section>
+
+        <section class="card card-pad" aria-label="Sorting algorithms">
+          <div class="section-head"><h2>02 / Choose an algorithm</h2><small>Select one to plan a trace, then Play or Finish</small></div>
+          <div class="algo-categories">
+            <section class="algo-category"><h3>Small · 2–5</h3><div class="algorithms">
+              <button class="algo-btn" data-algo="small" type="button"><strong>Small sort</strong><span>Direct 2–3 cases; push minima for 4–5 values.</span></button>
+              <button class="algo-btn" data-algo="selection" type="button"><strong>Selection baseline</strong><span>Extract each minimum using the shorter rotation.</span></button>
+            </div></section>
+            <section class="algo-category"><h3>Medium · 6–200</h3><div class="algorithms">
+              <button class="algo-btn" data-algo="greedy" type="button"><strong>Greedy insertion</strong><span>Insert each A value into cyclic descending order in B.</span></button>
+              <button class="algo-btn" data-algo="chunks" type="button"><strong>Square-root chunks</strong><span>Split ranks into about √n ranges before rebuilding A.</span></button>
+              <button class="algo-btn" data-algo="selection" type="button"><strong>Selection baseline</strong><span>Quadratic reference; available up to 100 values.</span></button>
+            </div></section>
+            <section class="algo-category"><h3>Large · 201–1,000</h3><div class="algorithms">
+              <button class="algo-btn" data-algo="radix" type="button"><strong>Binary radix</strong><span>Sort normalized ranks bit by bit with pushes and rotations.</span></button>
+              <button class="algo-btn" data-algo="chunks" type="button"><strong>Square-root chunks</strong><span>Compare a chunk strategy with radix on large inputs.</span></button>
+              <button class="algo-btn" data-algo="wideChunks" type="button"><strong>Wide chunks · 5 passes</strong><span>Use about five wider rank ranges, then rebuild A.</span></button>
+            </div></section>
+          </div>
+          <div class="compare-tools"><button class="btn" id="compareBtn" type="button">Compare move counts</button><p class="hint">Plans each available strategy on the same input without changing the stacks.</p></div>
+          <div class="comparison" id="comparison" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="card card-pad" aria-label="Stack visualization">
+          <div class="algo-top"><h2 id="currentAlgo">Selection · two stacks</h2><span id="complexity">Baseline · O(n²)</span></div>
+          <div class="stacks">
+            <div class="stack-panel"><div class="stack-title"><span>STACK A</span><span class="count" id="countA">24 values</span></div><div class="stack-view" id="stackA" aria-label="Stack A visualization"></div></div>
+            <div class="stack-panel"><div class="stack-title"><span>STACK B</span><span class="count" id="countB">0 values</span></div><div class="stack-view stack-b" id="stackB" aria-label="Stack B visualization"></div></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>Operation count</span><strong id="opCount">0</strong></div>
+            <div class="stat"><span>Current disorder</span><div class="disorder-wrap"><strong id="liveDisorder">0%</strong><div class="meter"><i id="disorderMeter"></i></div></div></div>
+            <div class="stat"><span>Trace progress</span><strong id="progressText">0 / 0</strong></div>
+            <div class="stat"><span>Sorted</span><strong id="sortedText">No</strong></div>
+          </div>
+        </section>
+
+        <section class="card card-pad" aria-label="Playback and operation history">
+          <div class="section-head"><h2>03 / Playback & operation trace</h2><small id="traceSummary">No planned trace</small></div>
+          <div class="playback">
+            <button class="btn btn-primary" id="playBtn" type="button">▶ Play</button>
+            <button class="btn" id="stepBackBtn" type="button" title="Undo one trace step">◀ Step</button>
+            <button class="btn" id="stepBtn" type="button" title="Advance one operation">Step ▶</button>
+            <button class="btn" id="finishBtn" type="button" title="Apply the remaining operations immediately">⏭ Finish</button>
+            <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+            <button class="btn" id="copyTraceBtn" type="button" title="Copy operations as newline-separated push_swap instructions">Copy trace</button>
+            <span class="spacer"></span>
+            <div class="control" style="width:150px"><label for="speedSlider">Speed <output id="speedValue">8 ops/s</output></label><input id="speedSlider" type="range" min="1" max="30" value="8"></div>
+          </div>
+          <div class="progress"><i id="progressBar"></i></div>
+          <div class="seek-control"><input id="seekSlider" type="range" min="0" max="0" value="0" disabled aria-label="Seek to operation step"><output id="seekValue">0 / 0</output></div>
+          <div class="operation-line"><span>Last operation: <strong id="lastOp">—</strong></span><span id="stepPosition">Step 0</span></div>
+          <div class="trace-import">
+            <textarea id="externalTrace" class="text-input" spellcheck="false" aria-label="Paste push_swap operations" placeholder="Paste your push_swap output here, e.g.&#10;pb&#10;ra&#10;pa"></textarea>
+            <button class="btn" id="loadTraceBtn" type="button">Load trace</button>
+          </div>
+          <p class="hint">Paste whitespace-separated operations from your own push_swap program to replay and verify them on the current stack.</p>
+          <div class="section-head" style="margin:18px 0 8px"><h3>Operation log</h3><small id="logCount">0 operations</small></div>
+          <div class="log" id="operationLog"><span class="log-empty">Choose an algorithm to generate its operation trace.</span></div>
+          <details class="breakdown"><summary>Instruction frequency</summary><div class="breakdown-grid" id="operationBreakdown"></div></details>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="card card-pad">
+          <div class="section-head"><h2>Operation pad</h2><small>Add an instruction to the trace</small></div>
+          <div class="op-grid" id="operationPad">
+            <button class="op-btn" data-op="sa">sa</button><button class="op-btn" data-op="sb">sb</button><button class="op-btn" data-op="ss">ss</button><button class="op-btn push" data-op="pa">pa</button>
+            <button class="op-btn push" data-op="pb">pb</button><button class="op-btn rotate" data-op="ra">ra</button><button class="op-btn rotate" data-op="rb">rb</button><button class="op-btn rotate" data-op="rr">rr</button>
+            <button class="op-btn rotate" data-op="rra">rra</button><button class="op-btn rotate" data-op="rrb">rrb</button><button class="op-btn rotate" data-op="rrr">rrr</button>
+          </div>
+          <p class="hint">sa/sb swap tops · ss both · pa/pb push · ra/rb rotate up · rra/rrb reverse · rr/rrr both. Manual moves can be undone and replayed.</p>
+          <div class="keyboard">Keyboard: <kbd>Space</kbd> play/pause · <kbd>→</kbd> next · <kbd>←</kbd> previous · <kbd>R</kbd> reset</div>
+        </section>
+        <section class="card card-pad">
+          <div class="section-head"><h2>Algorithm notes</h2><small>What the trace is doing</small></div>
+          <div class="notes">
+            <div class="note"><strong>Small sort · 2–5</strong><p>Use a short case table for three values; for four or five, push minima to B, sort the remaining three, and restore with pa.</p></div>
+            <div class="note"><strong>Selection baseline</strong><p>Find the minimum in A, rotate it to the top using the shorter direction, push it to B, then restore all values. Limited to 100 values.</p></div>
+            <div class="note"><strong>Greedy insertion</strong><p>Keep B cyclically descending. Rotate the correct insertion point to its top before each pb; rotate the maximum to top and pa everything back.</p></div>
+            <div class="note"><strong>Binary radix</strong><p>Map values to ranks 0…n−1. For each bit, push zero-bit ranks to B and rotate one-bit ranks in A; pa restores the next pass.</p></div>
+            <div class="note"><strong>Chunk strategies</strong><p>Square-root chunks use about √n ranges; wide chunks use five. Both push rank ranges to B and rebuild A from largest rank to smallest.</p></div>
+          </div>
+          <p class="hint" style="margin-top:14px">These six strategies are educational implementations in this standalone visualizer; they do not represent the algorithms in your C project.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => [...document.querySelectorAll(selector)];
+      const state = {
+        a: [], b: [], initial: [], moves: [], cursor: 0, currentAlgorithm: 'selection',
+        timer: null, manualCount: 0, lastOperation: null, breakdownMoves: null, savedMoves: 0, traceReady: false
+      };
+      const algorithmInfo = {
+        small: { name: 'Small sort · 2–5', complexity: 'Case-based · short trace' },
+        selection: { name: 'Selection · two stacks', complexity: 'Baseline · O(n²) · up to 100' },
+        greedy: { name: 'Greedy insertion', complexity: 'Cyclic insertion · medium stacks' },
+        radix: { name: 'Binary radix', complexity: 'Rank bits · O(n log n)' },
+        chunks: { name: 'Square-root chunks', complexity: 'Chunk width · ceil(√n)' },
+        wideChunks: { name: 'Wide chunks · 5 passes', complexity: 'Chunk width · ceil(n/5)' },
+        custom: { name: 'Custom operation trace', complexity: 'Imported push_swap output' },
+        manual: { name: 'Manual operation sequence', complexity: 'Built with the operation pad' }
+      };
+      let toastTimer;
+
+      function showToast(message) {
+        const toast = $('#toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function cloneStacks(a = state.a, b = state.b) { return { a: [...a], b: [...b] }; }
+
+      function applyOperation(stacks, op) {
+        const { a, b } = stacks;
+        const swap = (arr) => { if (arr.length > 1) [arr[0], arr[1]] = [arr[1], arr[0]]; };
+        const rotate = (arr) => { if (arr.length > 1) arr.push(arr.shift()); };
+        const reverse = (arr) => { if (arr.length > 1) arr.unshift(arr.pop()); };
+        const push = (from, to) => { if (from.length) to.unshift(from.shift()); };
+        switch (op) {
+          case 'sa': swap(a); break;
+          case 'sb': swap(b); break;
+          case 'ss': swap(a); swap(b); break;
+          case 'pa': push(b, a); break;
+          case 'pb': push(a, b); break;
+          case 'ra': rotate(a); break;
+          case 'rb': rotate(b); break;
+          case 'rr': rotate(a); rotate(b); break;
+          case 'rra': reverse(a); break;
+          case 'rrb': reverse(b); break;
+          case 'rrr': reverse(a); reverse(b); break;
+          default: throw new Error(`Unknown operation: ${op}`);
+        }
+      }
+
+      function makePlanner() {
+        const stacks = cloneStacks();
+        const moves = [];
+        let firstSolvedAt = isSorted(stacks.a) && stacks.b.length === 0 ? 0 : null;
+        const emit = (op) => {
+          applyOperation(stacks, op);
+          moves.push(op);
+          if (firstSolvedAt === null && stacks.b.length === 0 && isSorted(stacks.a))
+            firstSolvedAt = moves.length;
+        };
+        return { stacks, moves, emit, get firstSolvedAt() { return firstSolvedAt; } };
+      }
+
+      function makeRanks(values) {
+        const sorted = [...values].sort((x, y) => x - y);
+        const rank = new Map(sorted.map((value, index) => [value, index]));
+        return values.map((value) => rank.get(value));
+      }
+
+      function rotateIndexToTop(planner, stackName, index, rotateOp, reverseOp) {
+        const stack = planner.stacks[stackName];
+        if (index <= stack.length / 2) {
+          for (let i = 0; i < index; i++) planner.emit(rotateOp);
+        } else {
+          for (let i = 0; i < stack.length - index; i++) planner.emit(reverseOp);
+        }
+      }
+
+      function sortThree(planner, ranks) {
+        const currentRanks = planner.stacks.a.slice(0, 3).map((value) => ranks.get(value));
+        const lowestRank = Math.min(...currentRanks);
+        const order = currentRanks.map((rank) => rank - lowestRank).join('');
+        const cases = {
+          '012': [],
+          '021': ['rra', 'sa'],
+          '102': ['sa'],
+          '120': ['rra'],
+          '201': ['ra'],
+          '210': ['sa', 'rra']
+        };
+        for (const op of cases[order] || []) planner.emit(op);
+      }
+
+      function planSmall() {
+        const p = makePlanner();
+        const a = p.stacks.a;
+        const rankValues = makeRanks(a);
+        const ranks = new Map(a.map((value, index) => [value, rankValues[index]]));
+        if (a.length === 2) {
+          if (a[0] > a[1]) p.emit('sa');
+          return p;
+        }
+        while (p.stacks.a.length > 3) {
+          const current = p.stacks.a;
+          let minIndex = 0;
+          for (let i = 1; i < current.length; i++) if (current[i] < current[minIndex]) minIndex = i;
+          rotateIndexToTop(p, 'a', minIndex, 'ra', 'rra');
+          p.emit('pb');
+        }
+        sortThree(p, ranks);
+        while (p.stacks.b.length) p.emit('pa');
+        return p;
+      }
+
+      function planSelection() {
+        const p = makePlanner();
+        while (p.stacks.a.length) {
+          const a = p.stacks.a;
+          let minIndex = 0;
+          for (let i = 1; i < a.length; i++) if (a[i] < a[minIndex]) minIndex = i;
+          rotateIndexToTop(p, 'a', minIndex, 'ra', 'rra');
+          p.emit('pb');
+        }
+        while (p.stacks.b.length) p.emit('pa');
+        return p;
+      }
+
+      function descendingInsertionIndex(stack, value) {
+        if (!stack.length) return 0;
+        let min = stack[0], max = stack[0], maxIndex = 0;
+        for (let i = 0; i < stack.length; i++) {
+          const current = stack[i];
+          if (current < min) min = current;
+          if (current > max) { max = current; maxIndex = i; }
+        }
+        if (value > max || value < min) return maxIndex;
+        for (let i = 0; i < stack.length - 1; i++) {
+          if (stack[i] >= value && value >= stack[i + 1]) return i + 1;
+        }
+        return 0;
+      }
+
+      function planGreedyInsertion() {
+        const p = makePlanner();
+        if (p.stacks.a.length === 2) {
+          if (p.stacks.a[0] > p.stacks.a[1]) p.emit('sa');
+          return p;
+        }
+        p.emit('pb');
+        p.emit('pb');
+        if (p.stacks.b[0] < p.stacks.b[1]) p.emit('sb');
+        while (p.stacks.a.length) {
+          const target = descendingInsertionIndex(p.stacks.b, p.stacks.a[0]);
+          rotateIndexToTop(p, 'b', target, 'rb', 'rrb');
+          p.emit('pb');
+        }
+        let maxIndex = 0;
+        for (let i = 1; i < p.stacks.b.length; i++) if (p.stacks.b[i] > p.stacks.b[maxIndex]) maxIndex = i;
+        rotateIndexToTop(p, 'b', maxIndex, 'rb', 'rrb');
+        while (p.stacks.b.length) p.emit('pa');
+        return p;
+      }
+
+      function planRadix() {
+        const p = makePlanner();
+        const orderedRanks = makeRanks(p.stacks.a);
+        const ranks = new Map(p.stacks.a.map((value, index) => [value, orderedRanks[index]]));
+        const bitCount = Math.max(1, Math.ceil(Math.log2(p.stacks.a.length)));
+        for (let bit = 0; bit < bitCount; bit++) {
+          const length = p.stacks.a.length;
+          for (let i = 0; i < length; i++) {
+            if ((ranks.get(p.stacks.a[0]) >> bit) & 1) p.emit('ra');
+            else p.emit('pb');
+          }
+          while (p.stacks.b.length) p.emit('pa');
+        }
+        return p;
+      }
+
+      function planChunks(wide = false) {
+        const p = makePlanner();
+        const orderedRanks = makeRanks(p.stacks.a);
+        const ranksForValues = new Map(p.stacks.a.map((value, index) => [value, orderedRanks[index]]));
+        const n = p.stacks.a.length;
+        const chunkSize = Math.max(1, wide ? Math.ceil(n / 5) : Math.ceil(Math.sqrt(n)));
+        for (let low = 0; low < n; low += chunkSize) {
+          const high = Math.min(n - 1, low + chunkSize - 1);
+          const expected = high - low + 1;
+          let pushed = 0;
+          while (pushed < expected) {
+            if (ranksForValues.get(p.stacks.a[0]) >= low && ranksForValues.get(p.stacks.a[0]) <= high) {
+              const rank = ranksForValues.get(p.stacks.a[0]);
+              p.emit('pb');
+              pushed++;
+              if (p.stacks.b.length > 1 && rank < (low + high) / 2) p.emit('rb');
+            } else p.emit('ra');
+          }
+        }
+        while (p.stacks.b.length) {
+          let maxIndex = 0;
+          for (let i = 1; i < p.stacks.b.length; i++) {
+            if (ranksForValues.get(p.stacks.b[i]) > ranksForValues.get(p.stacks.b[maxIndex])) maxIndex = i;
+          }
+          if (maxIndex <= p.stacks.b.length / 2) for (let i = 0; i < maxIndex; i++) p.emit('rb');
+          else for (let i = 0; i < p.stacks.b.length - maxIndex; i++) p.emit('rrb');
+          p.emit('pa');
+        }
+        return p;
+      }
+
+      function getPlan(name) {
+        if (state.b.length === 0 && isSorted(state.a))
+          return { moves: [], savedMoves: 0 };
+        let planned;
+        if (name === 'small') planned = planSmall();
+        else if (name === 'greedy') planned = planGreedyInsertion();
+        else if (name === 'radix') planned = planRadix();
+        else if (name === 'wideChunks') planned = planChunks(true);
+        else if (name === 'chunks') planned = planChunks(false);
+        else planned = planSelection();
+        const fullCount = planned.moves.length;
+        if (planned.firstSolvedAt !== null) planned.moves.length = planned.firstSolvedAt;
+        planned.savedMoves = fullCount - planned.moves.length;
+        return planned;
+      }
+
+      function availableAlgorithms(size) {
+        const names = [];
+        if (size <= 5) names.push('small');
+        if (size <= 100) names.push('selection');
+        if (size >= 6 && size <= 200) names.push('greedy');
+        names.push('chunks', 'radix', 'wideChunks');
+        return names;
+      }
+
+      function clearComparison() {
+        const comparison = $('#comparison');
+        comparison.replaceChildren();
+        comparison.hidden = true;
+      }
+
+      function compareAlgorithms() {
+        if (state.b.length) {
+          showToast('Move all values back to A before comparing sorting strategies.');
+          return;
+        }
+        const comparison = $('#comparison');
+        comparison.replaceChildren();
+        const results = availableAlgorithms(state.a.length)
+          .map((name) => ({ name, count: getPlan(name).moves.length }))
+          .sort((left, right) => left.count - right.count);
+        results.forEach(({ name, count }) => {
+          const row = document.createElement('div');
+          row.className = 'comparison-row' + (name === state.currentAlgorithm ? ' active' : '');
+          const label = document.createElement('span');
+          label.className = 'comparison-name';
+          label.textContent = algorithmInfo[name].name;
+          const operations = document.createElement('span');
+          operations.className = 'comparison-count';
+          operations.textContent = `${count.toLocaleString()} ops`;
+          const use = document.createElement('button');
+          use.className = 'btn comparison-use';
+          use.type = 'button';
+          use.textContent = 'Use';
+          use.addEventListener('click', () => planAlgorithm(name));
+          row.append(label, operations, use);
+          comparison.append(row);
+        });
+        comparison.hidden = false;
+      }
+
+      function disorder(values) {
+        if (values.length < 2) return 0;
+        const sorted = [...values].sort((a, b) => a - b);
+        const ranks = new Map(sorted.map((value, index) => [value, index + 1]));
+        const tree = new Array(values.length + 1).fill(0);
+        const prefixCount = (index) => {
+          let total = 0;
+          for (; index > 0; index -= index & -index) total += tree[index];
+          return total;
+        };
+        const addValue = (index) => {
+          for (; index < tree.length; index += index & -index) tree[index]++;
+        };
+        let inversions = 0;
+        for (let i = 0; i < values.length; i++) {
+          const rank = ranks.get(values[i]);
+          inversions += i - prefixCount(rank);
+          addValue(rank);
+        }
+        return inversions / (values.length * (values.length - 1) / 2);
+      }
+
+      function isSorted(values) {
+        for (let i = 1; i < values.length; i++) if (values[i - 1] > values[i]) return false;
+        return true;
+      }
+
+      function renderStack(element, values, stackName) {
+        const previousScrollLeft = element.scrollLeft;
+        element.replaceChildren();
+        const compact = values.length > 32;
+        element.classList.toggle('compact-values', compact);
+        element.classList.toggle('hide-values', values.length > 80);
+        if (!values.length) {
+          const empty = document.createElement('span');
+          empty.className = 'empty-stack';
+          empty.textContent = 'Empty';
+          element.append(empty);
+          return;
+        }
+        const min = Math.min(...values), max = Math.max(...values);
+        const span = max - min || 1;
+        if (compact) {
+          values.forEach((value, index) => {
+            const cell = document.createElement('div');
+            cell.className = 'bar-cell';
+            const bar = document.createElement('div');
+            bar.className = 'bar' + (index === 0 ? ' top' : '');
+            bar.style.height = `${Math.max(8, 24 + ((value - min) / span) * 70)}%`;
+            bar.title = `${stackName}[${index}] = ${value}${index === 0 ? ' · top' : ''}`;
+            bar.setAttribute('aria-label', `${stackName}[${index}] = ${value}${index === 0 ? ', top' : ''}`);
+            const label = document.createElement('span');
+            label.className = 'bar-label';
+            label.textContent = String(value);
+            bar.append(label);
+            cell.append(bar);
+            element.append(cell);
+          });
+          element.scrollLeft = previousScrollLeft;
+          return;
+        }
+        const showLabels = values.length <= 32;
+        values.forEach((value, index) => {
+          const bar = document.createElement('div');
+          bar.className = 'bar' + (index === 0 ? ' top' : '');
+          bar.style.height = `${Math.max(8, 24 + ((value - min) / span) * 70)}%`;
+          bar.title = `${stackName}[${index}] = ${value}${index === 0 ? ' · top' : ''}`;
+          if (index === 0) bar.setAttribute('aria-label', `Top of ${stackName}, value ${value}`);
+          if (showLabels) {
+            const label = document.createElement('span');
+            label.className = 'bar-label';
+            label.textContent = String(value);
+            bar.append(label);
+          }
+          element.append(bar);
+        });
+      }
+
+      function render() {
+        document.body.classList.toggle('large-stack', state.a.length + state.b.length > 32);
+        renderStack($('#stackA'), state.a, 'A');
+        renderStack($('#stackB'), state.b, 'B');
+        $('#countA').textContent = `${state.a.length} ${state.a.length === 1 ? 'value' : 'values'}`;
+        $('#countB').textContent = `${state.b.length} ${state.b.length === 1 ? 'value' : 'values'}`;
+        const ratio = disorder(state.a);
+        const percent = Math.round(ratio * 100);
+        $('#liveDisorder').textContent = `${percent}%`;
+        $('#disorderMeter').style.width = `${percent}%`;
+        $('#sortedText').textContent = isSorted(state.a) && state.b.length === 0 ? 'Yes' : 'No';
+        $('#opCount').textContent = (state.moves.length ? state.cursor : state.manualCount).toLocaleString();
+        $('#progressText').textContent = `${state.cursor.toLocaleString()} / ${state.moves.length.toLocaleString()}`;
+        $('#progressBar').style.width = state.moves.length ? `${state.cursor / state.moves.length * 100}%` : '0%';
+        $('#seekSlider').max = state.moves.length;
+        $('#seekSlider').value = state.cursor;
+        $('#seekSlider').disabled = !state.moves.length;
+        $('#seekValue').textContent = `${state.cursor.toLocaleString()} / ${state.moves.length.toLocaleString()}`;
+        $('#stepPosition').textContent = `Step ${state.cursor.toLocaleString()} of ${state.moves.length.toLocaleString()}`;
+        const traceKind = state.currentAlgorithm === 'custom' ? 'imported'
+          : (state.currentAlgorithm === 'manual' ? 'manual' : 'planned');
+        $('#traceSummary').textContent = state.moves.length
+          ? `${state.moves.length.toLocaleString()} ${traceKind} operations${state.savedMoves ? ` · early stop saved ${state.savedMoves.toLocaleString()}` : ''}`
+          : (state.traceReady ? 'Already sorted · 0 operations needed' : 'No planned trace');
+        $('#logCount').textContent = `${state.moves.length.toLocaleString()} operations`;
+        renderOperationBreakdown();
+        $('#lastOp').textContent = state.cursor ? state.moves[state.cursor - 1] : (state.lastOperation || '—');
+        $('#currentAlgo').textContent = algorithmInfo[state.currentAlgorithm].name;
+        $('#complexity').textContent = algorithmInfo[state.currentAlgorithm].complexity;
+        $('#statusText').textContent = state.timer
+          ? 'Playing · operations advancing'
+          : (state.moves.length && state.cursor === state.moves.length
+            ? (isSorted(state.a) && state.b.length === 0 ? 'Complete · stack sorted' : 'Trace finished · not sorted')
+            : (isSorted(state.a) && state.b.length === 0 ? 'Complete · stack sorted' : 'Ready · stacks are independent'));
+        $('#stepBtn').disabled = state.cursor >= state.moves.length;
+        $('#stepBackBtn').disabled = state.cursor <= 0;
+        $('#finishBtn').disabled = !state.a.length || state.b.length > 0 || (state.moves.length && state.cursor >= state.moves.length);
+        $('#copyTraceBtn').disabled = !state.moves.length;
+        $$('.algo-btn').forEach((button) => {
+          const name = button.dataset.algo;
+          button.disabled = (name === 'small' && state.a.length > 5)
+            || (name === 'selection' && state.a.length > 100)
+            || (name === 'greedy' && state.a.length > 200);
+        });
+        $('#playBtn').disabled = state.traceReady && state.moves.length === 0;
+        $('#playBtn').textContent = state.timer ? 'Ⅱ Pause' : (state.cursor === state.moves.length && state.moves.length ? '▶ Replay' : '▶ Play');
+        const log = $('#operationLog');
+        log.replaceChildren();
+        if (!state.moves.length) {
+          const empty = document.createElement('span'); empty.className = 'log-empty';
+          empty.textContent = state.traceReady ? 'The stack is already sorted; no operations are required.' : 'Choose an algorithm to generate its operation trace.';
+          log.append(empty);
+        } else {
+          const start = Math.max(0, state.cursor - 40);
+          const end = Math.min(state.moves.length, Math.max(state.cursor + 40, 80));
+          if (start > 0) { const dots = document.createElement('span'); dots.className = 'log-empty'; dots.textContent = `… ${start} earlier ·`; log.append(dots); }
+          for (let i = start; i < end; i++) {
+            const token = document.createElement('button');
+            token.type = 'button';
+            token.className = 'log-token' + (i === state.cursor - 1 ? ' current' : '');
+            token.textContent = state.moves[i];
+            token.title = `Jump to after operation ${i + 1}`;
+            token.setAttribute('aria-label', `Jump to after operation ${i + 1}: ${state.moves[i]}`);
+            token.dataset.step = String(i + 1);
+            log.append(token);
+          }
+          if (end < state.moves.length) { const dots = document.createElement('span'); dots.className = 'log-empty'; dots.textContent = `· ${state.moves.length - end} later …`; log.append(dots); }
+        }
+      }
+
+      function renderOperationBreakdown() {
+        if (state.breakdownMoves === state.moves) return;
+        state.breakdownMoves = state.moves;
+        const names = ['sa', 'sb', 'ss', 'pa', 'pb', 'ra', 'rb', 'rr', 'rra', 'rrb', 'rrr'];
+        const counts = Object.fromEntries(names.map((name) => [name, 0]));
+        for (const operation of state.moves) counts[operation]++;
+        const max = Math.max(1, ...Object.values(counts));
+        const grid = $('#operationBreakdown');
+        grid.replaceChildren();
+        for (const name of names) {
+          const item = document.createElement('div');
+          item.className = 'breakdown-item';
+          const label = document.createElement('code');
+          label.textContent = name;
+          const meter = document.createElement('span');
+          meter.className = 'breakdown-meter';
+          const fill = document.createElement('i');
+          fill.style.width = `${counts[name] / max * 100}%`;
+          meter.append(fill);
+          const count = document.createElement('strong');
+          count.textContent = counts[name].toLocaleString();
+          item.append(label, meter, count);
+          grid.append(item);
+        }
+      }
+
+      function stopPlayback() {
+        if (state.timer) clearInterval(state.timer);
+        state.timer = null;
+      }
+
+      function stepForward() {
+        if (state.cursor >= state.moves.length) { stopPlayback(); render(); return false; }
+        applyOperation(state, state.moves[state.cursor]);
+        state.lastOperation = state.moves[state.cursor];
+        state.cursor++;
+        if (state.cursor >= state.moves.length) stopPlayback();
+        render();
+        return true;
+      }
+
+      function stepBackward() {
+        if (state.cursor <= 0) return;
+        const inverse = { sa: 'sa', sb: 'sb', ss: 'ss', pa: 'pb', pb: 'pa', ra: 'rra', rb: 'rrb', rr: 'rrr', rra: 'ra', rrb: 'rb', rrr: 'rr' };
+        state.cursor--;
+        applyOperation(state, inverse[state.moves[state.cursor]]);
+        state.lastOperation = state.cursor ? state.moves[state.cursor - 1] : null;
+        render();
+      }
+
+      function jumpToStep(step) {
+        if (!state.moves.length) return;
+        stopPlayback();
+        state.a = [...state.initial];
+        state.b = [...(state.initialB || [])];
+        state.cursor = Math.max(0, Math.min(state.moves.length, step));
+        for (let i = 0; i < state.cursor; i++) applyOperation(state, state.moves[i]);
+        state.lastOperation = state.cursor ? state.moves[state.cursor - 1] : null;
+        render();
+      }
+
+      async function copyTrace() {
+        if (!state.moves.length) return;
+        const text = state.moves.join('\n');
+        if (!await copyText(text)) { showToast('Clipboard access was denied by the browser.'); return; }
+        showToast(`Copied ${state.moves.length.toLocaleString()} operations.`);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.append(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) return false;
+        }
+        return true;
+      }
+
+      async function copyInput() {
+        if (!state.initial.length) return;
+        if (!await copyText(state.initial.join(' '))) {
+          showToast('Clipboard access was denied by the browser.');
+          return;
+        }
+        showToast(`Copied ${state.initial.length.toLocaleString()} stack values.`);
+      }
+
+      function loadExternalTrace() {
+        const tokens = $('#externalTrace').value.trim().split(/\s+/).filter(Boolean);
+        if (!tokens.length) { showToast('Paste at least one operation first.'); return; }
+        if (tokens.length > 50000) { showToast('Trace is too long; the limit is 50,000 operations.'); return; }
+        const validOperations = new Set(['sa', 'sb', 'ss', 'pa', 'pb', 'ra', 'rb', 'rr', 'rra', 'rrb', 'rrr']);
+        const invalid = tokens.find((operation) => !validOperations.has(operation));
+        if (invalid) { showToast(`Unknown operation “${invalid}”. No trace was loaded.`); return; }
+        stopPlayback();
+        state.moves = tokens;
+        state.savedMoves = 0;
+        state.traceReady = true;
+        state.cursor = 0;
+        state.manualCount = 0;
+        state.lastOperation = null;
+        state.initial = [...state.a];
+        state.initialB = [...state.b];
+        state.currentAlgorithm = 'custom';
+        $$('.algo-btn').forEach((button) => button.classList.remove('active'));
+        render();
+        showToast(`Loaded ${tokens.length.toLocaleString()} operations.`);
+      }
+
+      function finishTrace() {
+        stopPlayback();
+        if (!state.moves.length) planAlgorithm(state.currentAlgorithm);
+        if (!state.moves.length) return;
+        while (state.cursor < state.moves.length) {
+          applyOperation(state, state.moves[state.cursor]);
+          state.lastOperation = state.moves[state.cursor];
+          state.cursor++;
+        }
+        render();
+      }
+
+      function activateAlgorithm(name) {
+        state.currentAlgorithm = name;
+        $$('.algo-btn').forEach((button) => button.classList.toggle('active', button.dataset.algo === name));
+      }
+
+      function planAlgorithm(name) {
+        stopPlayback();
+        if (!state.a.length) return;
+        if (state.b.length) { showToast('Move all values back to A before planning a sorting algorithm.'); return; }
+        activateAlgorithm(name);
+        state.currentAlgorithm = name;
+        const planned = getPlan(name);
+        state.moves = planned.moves;
+        state.savedMoves = planned.savedMoves;
+        state.traceReady = true;
+        state.cursor = 0;
+        state.manualCount = 0;
+        state.lastOperation = null;
+        state.initial = [...state.a];
+        state.initialB = [...state.b];
+        render();
+        showToast(`${algorithmInfo[name].name}: ${state.moves.length.toLocaleString()} operations planned`);
+      }
+
+      function resetTrace() {
+        stopPlayback();
+        state.a = [...state.initial];
+        state.b = [...(state.initialB || [])];
+        state.cursor = 0;
+        state.manualCount = 0;
+        state.lastOperation = null;
+        render();
+      }
+
+      function randomPermutationWithInversions(size, target, variation) {
+        let remaining = target;
+        const codes = [];
+        for (let i = 0; i < size; i++) {
+          const cap = size - i - 1;
+          let laterCapacity = 0;
+          for (let j = i + 1; j < size; j++) laterCapacity += size - j - 1;
+          const low = Math.max(0, remaining - laterCapacity);
+          const high = Math.min(cap, remaining);
+          const randomValue = low + Math.floor(Math.random() * (high - low + 1));
+          const chosen = Math.round(high * (1 - variation) + randomValue * variation);
+          codes.push(chosen);
+          remaining -= chosen;
+        }
+        const available = Array.from({ length: size }, (_, i) => i + 1);
+        return codes.map((code) => available.splice(code, 1)[0]);
+      }
+
+      function shuffle() {
+        stopPlayback();
+        const rawSize = $('#sizeInput').value.trim();
+        const size = Number(rawSize);
+        if (!rawSize || !Number.isInteger(size) || size < 2 || size > 1000) {
+          showToast('Stack size must be a whole number from 2 to 1,000.');
+          return;
+        }
+        const targetPercent = Number($('#disorderSlider').value) / 100;
+        const variation = Number($('#variationSlider').value) / 100;
+        const pairs = size * (size - 1) / 2;
+        const targetInversions = Math.round(targetPercent * pairs);
+        state.a = randomPermutationWithInversions(size, targetInversions, variation);
+        state.b = [];
+        state.moves = [];
+        state.savedMoves = 0;
+        state.traceReady = false;
+        state.cursor = 0;
+        state.manualCount = 0;
+        state.lastOperation = null;
+        state.initial = [...state.a];
+        state.initialB = [];
+        clearComparison();
+        activateAlgorithm(size <= 5 ? 'small' : (size <= 200 ? 'greedy' : 'radix'));
+        $('#customInput').value = '';
+        render();
+        showToast(`New stack · exactly ${Math.round(disorder(state.a) * 100)}% disorder`);
+      }
+
+      function loadCustomInput() {
+        const raw = $('#customInput').value.trim();
+        if (!raw) { showToast('Enter one or more integer values first.'); return; }
+        const parts = raw.split(/[\s,]+/).filter(Boolean);
+        if (parts.length > 1000 || parts.length < 2) { showToast('Use between 2 and 1,000 integers.'); return; }
+        if (!parts.every((part) => /^[+-]?\d+$/.test(part))) { showToast('Input must contain only integers separated by spaces or commas.'); return; }
+        const values = parts.map(Number);
+        if (values.some((value) => !Number.isSafeInteger(value) || value < -2147483648 || value > 2147483647)) { showToast('Values must fit in a signed 32-bit integer.'); return; }
+        if (new Set(values).size !== values.length) { showToast('Duplicate values are not allowed in push_swap.'); return; }
+        stopPlayback();
+        state.a = values;
+        state.b = [];
+        state.moves = [];
+        state.savedMoves = 0;
+        state.traceReady = false;
+        state.cursor = 0;
+        state.manualCount = 0;
+        state.lastOperation = null;
+        state.initial = [...values];
+        state.initialB = [];
+        clearComparison();
+        activateAlgorithm(values.length <= 5 ? 'small' : (values.length <= 200 ? 'greedy' : 'radix'));
+        $('#sizeInput').value = values.length;
+        $('#sizeValue').textContent = values.length;
+        render();
+        showToast(`Loaded ${values.length} unique values.`);
+      }
+
+      $('#sizeInput').addEventListener('input', (event) => { $('#sizeValue').textContent = event.target.value || '—'; });
+      $('#disorderSlider').addEventListener('input', (event) => { $('#disorderValue').textContent = `${event.target.value}%`; });
+      $('#variationSlider').addEventListener('input', (event) => { $('#variationValue').textContent = `${event.target.value}%`; });
+      $('#speedSlider').addEventListener('input', (event) => {
+        $('#speedValue').textContent = `${event.target.value} ops/s`;
+        if (state.timer) {
+          stopPlayback();
+          state.timer = setInterval(stepForward, 1000 / Number(event.target.value));
+        }
+      });
+      $('#shuffleBtn').addEventListener('click', shuffle);
+      $('#compareBtn').addEventListener('click', compareAlgorithms);
+      $('#copyInputBtn').addEventListener('click', copyInput);
+      $('#loadTraceBtn').addEventListener('click', loadExternalTrace);
+      $('#loadInput').addEventListener('click', loadCustomInput);
+      $('#customInput').addEventListener('keydown', (event) => { if (event.key === 'Enter') loadCustomInput(); });
+      $$('.algo-btn').forEach((button) => button.addEventListener('click', () => {
+        if ((button.dataset.algo === 'small' && state.a.length > 5)
+          || (button.dataset.algo === 'selection' && state.a.length > 100)
+          || (button.dataset.algo === 'greedy' && state.a.length > 200)) {
+          showToast('That strategy is intended for a smaller stack. Choose a large-input option instead.');
+          return;
+        }
+        planAlgorithm(button.dataset.algo);
+      }));
+      $('#stepBtn').addEventListener('click', stepForward);
+      $('#stepBackBtn').addEventListener('click', stepBackward);
+      $('#seekSlider').addEventListener('input', (event) => {
+        $('#seekValue').textContent = `${Number(event.target.value).toLocaleString()} / ${state.moves.length.toLocaleString()}`;
+      });
+      $('#seekSlider').addEventListener('change', (event) => jumpToStep(Number(event.target.value)));
+      $('#finishBtn').addEventListener('click', finishTrace);
+      $('#copyTraceBtn').addEventListener('click', copyTrace);
+      $('#operationLog').addEventListener('click', (event) => {
+        const token = event.target.closest('[data-step]');
+        if (token) jumpToStep(Number(token.dataset.step));
+      });
+      $('#resetBtn').addEventListener('click', resetTrace);
+      $('#playBtn').addEventListener('click', togglePlayback);
+
+      function togglePlayback() {
+        if (state.timer) { stopPlayback(); render(); return; }
+        if (!state.moves.length) { planAlgorithm(state.currentAlgorithm); }
+        if (!state.moves.length) return;
+        if (state.cursor >= state.moves.length) resetTrace();
+        const interval = 1000 / Number($('#speedSlider').value);
+        state.timer = setInterval(stepForward, interval);
+        render();
+      }
+
+      $('#operationPad').addEventListener('click', (event) => {
+        const button = event.target.closest('[data-op]');
+        if (!button) return;
+        stopPlayback();
+        if (state.moves.length) {
+          state.moves = state.moves.slice(0, state.cursor);
+          state.savedMoves = 0;
+        }
+        else {
+          state.initial = [...state.a];
+          state.initialB = [...state.b];
+        }
+        state.savedMoves = 0;
+        applyOperation(state, button.dataset.op);
+        state.moves.push(button.dataset.op);
+        state.traceReady = true;
+        state.cursor = state.moves.length;
+        state.manualCount = 0;
+        clearComparison();
+        state.lastOperation = button.dataset.op;
+        state.currentAlgorithm = 'manual';
+        $$('.algo-btn').forEach((item) => item.classList.remove('active'));
+        render();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.target.matches('input')) return;
+        if (event.code === 'Space') { event.preventDefault(); togglePlayback(); }
+        else if (event.key === 'ArrowRight') stepForward();
+        else if (event.key === 'ArrowLeft') stepBackward();
+        else if (event.key.toLowerCase() === 'r') resetTrace();
+      });
+
+      $('#sizeValue').textContent = $('#sizeInput').value;
+      $('#disorderValue').textContent = `${$('#disorderSlider').value}%`;
+      $('#variationValue').textContent = `${$('#variationSlider').value}%`;
+      $('#speedValue').textContent = `${$('#speedSlider').value} ops/s`;
+      shuffle();
+    })();
+  </script>
+</body>
+</html>
+<!-- Save and open this visualizer with the .html file extension. -->

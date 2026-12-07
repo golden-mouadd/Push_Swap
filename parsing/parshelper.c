@@ -1,19 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pershelper.c                                       :+:      :+:    :+:   */
+/*   parshelper.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:33:21 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/06 14:43:35 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:56:55 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-
- int	is_dup(int *tab, int size)
+int	is_dup(int *tab, int size)
 {
 	int	i;
 	int	j;
@@ -32,7 +31,7 @@
 	}
 	return (1);
 }
-int ft_check_number(char *str)
+int	ft_check_number(char *str)
 {
 	int	j;
 	int	ra9m;
@@ -51,8 +50,7 @@ int ft_check_number(char *str)
 				return (-1);
 			while (str[j] && ft_isdigit(str[j]) && ++ra9m)
 				j++;
-			if (str[j] && str[j] != 32
-				&& (str[j] < 9 || str[j] > 13))
+			if (str[j] && str[j] != 32 && (str[j] < 9 || str[j] > 13))
 				return (-1);
 		}
 	}
@@ -60,7 +58,7 @@ int ft_check_number(char *str)
 		return (-1);
 	return (1);
 }
-int argument_checker(int ac, char **av)
+int	argument_checker(int ac, char **av)
 {
 	int	i;
 
@@ -74,8 +72,7 @@ int argument_checker(int ac, char **av)
 	return (1);
 }
 
-
- int	ft_count_words(char **kk)
+int	ft_count_words(char **kk)
 {
 	int	i;
 
@@ -85,19 +82,19 @@ int argument_checker(int ac, char **av)
 	return (i);
 }
 
-int ft_checkdup(tt_list *head)
+int	ft_checkdup(tt_list *head)
 {
 	tt_list *tmp;
-	while(head)
+	while (head)
 	{
 		tmp = head->next;
-		while(tmp)
+		while (tmp)
 		{
-			if(head->content == tmp->content )
-				return -1;
+			if (head->content == tmp->content)
+				return (-1);
 			tmp = tmp->next;
 		}
 		head = head->next;
 	}
-	return 1;
+	return (1);
 }
