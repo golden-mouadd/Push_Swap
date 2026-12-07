@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/06 18:40:22 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:21:07 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,4 +96,3 @@ tt_list *parsing(int ac, char **av)
         exit(1);
     return (qq);
 }
-
