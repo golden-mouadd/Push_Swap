@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:54:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 10:47:39 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:26:49 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,16 @@ size_t	mistake_counter(tt_list *stackA, size_t size)
 	return (mistake);
 }
 size_t	total_pairs_counter(size_t size)
+size_t	total_pairs_counter(size_t size)
 {
+	size_t	n;
+	size_t	l;
+	size_t	total_pairs;
+
+	n = size - 1;
+	l = size * n;
+	total_pairs = l / 2;
+	return (total_pairs);
 	size_t	n;
 	size_t	l;
 	size_t	total_pairs;

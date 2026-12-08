@@ -6,12 +6,12 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 12:28:12 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:28:53 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 #include <unistd.h>
 #include <stdlib.h>
@@ -64,6 +64,4 @@ void    sb(t_stack **s);
 void ss(t_stack **s);
 void pb(t_stack **s);
 
-#endif 
-
-//flags && dublicate
+#endif

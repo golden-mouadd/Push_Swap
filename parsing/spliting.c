@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:19:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/07 14:21:26 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:29:00 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	ft_append(tt_list **head, tt_list **tail, tt_list *buf)
 	*tail = buf;
 }
 
- char	*ft_alloc_word(char const *s, int *i)
+char	*ft_alloc_word(char const *s, int *i)
 {
 	int		len;
 	int		k;
@@ -52,7 +52,7 @@ void	ft_append(tt_list **head, tt_list **tail, tt_list *buf)
 	return (word);
 }
 
- char	**ft_free_all(char **copy, int j)
+char	**ft_free_all(char **copy, int j)
 {
 	while (j > 0)
 	{
@@ -65,9 +65,9 @@ void	ft_append(tt_list **head, tt_list **tail, tt_list *buf)
 
 char	**ft_spliit(char const *s)
 {
-	int		i;
-	int		j;
-	char	**copy;
+	int i;
+	int j;
+	char **copy;
 
 	if (!s)
 		return (NULL);

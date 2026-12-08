@@ -1,0 +1,99 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
+/*   Updated: 2026/12/07 17:49:14 by omejri           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../push_swap.h"
+
+int	ft_count_arguments(int ac, char **av)
+{
+	int	i;
+	int	len;
+
+	i = 1;
+	len = 0;
+	while (i < ac)
+		len += ft_word_count(av[i++]);
+	return (len);
+}
+
+char	**ft_collect_arguments(int ac, char **av, int len)
+{
+	char	**arguments;
+	char	**tmp;
+	int		i;
+	int		j;
+	int		k;
+
+	i = 1;
+	j = 0;
+	arguments = malloc(sizeof(char *) * (len + 1));
+	if (!arguments)
+		return (NULL);
+	while (i < ac)
+	{
+		tmp = ft_spliit(av[i++]);
+		if (!tmp)
+			return (NULL);
+		k = 0;
+		while (tmp[k])
+			arguments[j++] = tmp[k++];
+		free(tmp);
+	}
+	arguments[j] = NULL;
+	return (arguments);
+}
+
+tt_list	*ft_create_list(char **arguments)
+{
+	tt_list	*list;
+	tt_list	*last;
+	tt_list	*new;
+	int		j;
+
+	j = 0;
+	list = NULL;
+	last = NULL;
+	while (arguments[j])
+	{
+		new = malloc(sizeof(tt_list));
+		if (!new)
+			return (free_list(list), free_split(arguments), NULL);
+		if (ft_check_int(ft_atol(arguments[j])) == -1)
+		{
+			free(new);
+			return (free_list(list), free_split(arguments), NULL);
+		}
+		new->content = ft_atoi(arguments[j]);
+		new->next = NULL;
+		ft_append(&list, &last, new);
+		j++;
+	}
+	free_split(arguments);
+	return (list);
+}
+
+tt_list	*parsing(int ac, char **av)
+{
+	int		len;
+	char	**arguments;
+	tt_list	*list;
+
+	if (argument_checker(ac, av) == -1)
+		exit(1);
+	len = ft_count_arguments(ac, av);
+	arguments = ft_collect_arguments(ac, av, len);
+	if (!arguments)
+		exit(1);
+	list = ft_create_list(arguments);
+	if (ft_checkdup(list) == -1)
+		exit(1);
+	return (list);
+}
