@@ -6,11 +6,11 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:33:21 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/07 17:56:55 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:15:24 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	is_dup(int *tab, int size)
 {

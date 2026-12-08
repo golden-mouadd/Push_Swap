@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:40:23 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:49:01 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ typedef struct s_stack
 {
     tt_list *stackA;
     tt_list *stackB;
+    int size;
 }t_stack;
 
-
-tt_list *parsing(int ac, char **av);
+t_stack *parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
 int	ft_isspace(char c);
@@ -70,6 +70,5 @@ void rr(t_stack **s);
 void rra(t_stack **s);
 void rrb(t_stack **s);
 void rrr(t_stack **s);
-
 
 #endif

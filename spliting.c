@@ -6,11 +6,11 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:19:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:35 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:15:30 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	ft_strcmp(char *s1, char *s2)
 {

@@ -6,11 +6,11 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:24:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:42 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:15:49 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void pb(t_stack **s)
 {

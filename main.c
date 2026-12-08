@@ -6,10 +6,9 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:44:24 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:18:35 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "push_swap.h"
 
@@ -99,7 +98,7 @@ int	main(int ac, char **av)
 		ft_printf("Error\n");
 		return (1);
 	}
-	n = stack_init(parsing(ac - i + 1, av + i - 1));
+	n = parsing(ac - i + 1, av + i - 1);
 	if (!n)
 	{
 		ft_printf("Error\n");

@@ -6,11 +6,11 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:50:19 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:20 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:15:17 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void	free_split(char **kk)
 {
