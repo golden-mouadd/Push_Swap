@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 12:28:12 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:33:24 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ typedef struct s_stack
     tt_list *stackB;
 }t_stack;
 
-void    ra(t_stack **stack_a);
+
 tt_list *parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
@@ -63,6 +63,14 @@ t_stack	*stack_init(tt_list *parsed);
 void    sb(t_stack **s);
 void ss(t_stack **s);
 void pb(t_stack **s);
+void pa(t_stack **s);
+void    rb(t_stack **s);
+void    ra(t_stack **s);
+void rr(t_stack **s);
+void rra(t_stack **s);
+void rrb(t_stack **s);
+void rrr(t_stack **s);
+
 
 #endif 
 
