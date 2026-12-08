@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 16:49:01 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:39:11 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ typedef struct s_stack
     tt_list *stackA;
     tt_list *stackB;
     int size;
-}t_stack;
+}   t_stack;
 
 t_stack *parsing(int ac, char **av);
 char	**ft_spliit(char const *s);

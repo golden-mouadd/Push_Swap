@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:18:07 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 17:40:43 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,7 @@ t_stack *parsing(int ac, char **av)
     int len;
     char **arguments;
     tt_list *list;
+    t_stack *stack;
 
     if (argument_checker(ac, av) == -1)
         return NULL;
@@ -95,5 +96,9 @@ t_stack *parsing(int ac, char **av)
     list = ft_create_list(arguments);
     if(ft_checkdup(list) == -1)
         return NULL;
-    return (stack_init(list));
+    stack = stack_init(list);
+    if(!stack)
+        return NULL;
+    stack->size = len;
+    return (stack);
 }
