@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/06 18:31:07 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:28:12 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,13 @@ typedef struct   ss_list
     struct ss_list *next;
 }tt_list;
 
+typedef struct s_stack
+{
+    tt_list *stackA;
+    tt_list *stackB;
+}t_stack;
 
+void    ra(t_stack **stack_a);
 tt_list *parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
@@ -34,7 +40,7 @@ int	ft_isspace(char c);
 size_t	ft_word_len(char const *s, int i);
 int argument_checker(int ac, char **av);
 int	ft_count_words(char **kk);
-float disorder_count(int *stackA,size_t size);
+int  disorder_count(tt_list *stackA,size_t size);
 int ft_count_arguments(int ac, char **av);
 char **ft_collect_arguments(int ac, char **av, int len);
 tt_list *ft_create_list(char **kk);
@@ -50,6 +56,13 @@ int ft_checkdup(tt_list *head);
 void	ft_append(tt_list **head, tt_list **tail , tt_list *buf);
 void    free_split(char **kk);
 void    free_list(tt_list *qq);
+int	ft_strcmp(char *s1, char *s2);
+size_t	stack_size(tt_list *stack);
+void    sa(t_stack **stack_b);
+t_stack	*stack_init(tt_list *parsed);
+void    sb(t_stack **s);
+void ss(t_stack **s);
+void pb(t_stack **s);
 
 #endif 
 

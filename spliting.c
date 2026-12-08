@@ -6,11 +6,21 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:19:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/06 14:55:18 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:21:26 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ft_strcmp(char *s1, char *s2)
+{
+	int	i;
+
+	i = 0;
+	while (s1[i] && s2[i] && s1[i] == s2[i])
+		i++;
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+}
 
 void	ft_append(tt_list **head, tt_list **tail, tt_list *buf)
 {
