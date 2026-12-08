@@ -13,7 +13,7 @@ FT_PRINTF     = $(FT_PRINTF_DIR)/libftprintf.a
 FT_PARSE_DIR    = ./parsing
 FT_PARSE        = $(FT_PARSE_DIR)/parsing.a
 
-SRCS          = main.c disorder.c free.c stack_init.c \
+SRCS          = main.c disorder.c free.c stack_init.c ra.c \
 				
 OBJS          = $(SRCS:.c=.o)
 
