@@ -11,9 +11,11 @@ FT_PRINTF     = $(FT_PRINTF_DIR)/libftprintf.a
 
 FT_PARSE_DIR    = ./parsing
 FT_PARSE        = $(FT_PARSE_DIR)/parsing.a
-			
-SRCS          = main.c disorder.c parsing.c helpers1.c spliting.c free.c pershelper.c \
-				rotate.c swap.c stack.c push.c reverserotate.c
+		
+FT_OP_DIR	 = ./operations
+FT_OP		 = $(FT_OP_DIR)/operations.a
+
+SRCS          = main.c disorder.c stack.c
 
 OBJS          = $(SRCS:.c=.o)
 
@@ -28,22 +30,27 @@ $(FT_PRINTF):
 $(FT_PARSE):
 	make -C $(FT_PARSE_DIR)
 
-$(NAME): $(LIBFT) $(FT_PRINTF) $(FT_PARSE) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(FT_PARSE) $(LIBFT) $(FT_PRINTF) -o $(NAME)
+$(FT_OP):
+	make -C $(FT_OP_DIR)
+
+$(NAME): $(LIBFT) $(FT_PRINTF) $(FT_PARSE) $(FT_OP) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(FT_OP) $(FT_PARSE) $(LIBFT) $(FT_PRINTF) -o $(NAME)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -Iincludes -I$(LIBFT_DIR) -I$(FT_PRINTF_DIR) -I$(FT_PARSE_DIR) -c $< -o $@
+	$(CC) $(CFLAGS) -Iincludes -I$(LIBFT_DIR) -I$(FT_PRINTF_DIR) -I$(FT_PARSE_DIR) -I$(FT_OP_DIR) -c $< -o $@
 
 clean:
 	make -C $(LIBFT_DIR) clean
 	make -C $(FT_PRINTF_DIR) clean
 	make -C $(FT_PARSE_DIR) clean
+	make -C $(FT_OP_DIR) clean
 	rm -f $(OBJS)
 
 fclean: clean
 	make -C $(LIBFT_DIR) fclean
 	make -C $(FT_PRINTF_DIR) fclean
 	make -C $(FT_PARSE_DIR) fclean
+	make -C $(FT_OP_DIR) fclean
 	rm -f $(NAME)
 
 re: fclean all

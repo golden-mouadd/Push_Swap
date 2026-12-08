@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:17:27 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 14:57:29 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:52:45 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void    ra(t_stack **s)
 {

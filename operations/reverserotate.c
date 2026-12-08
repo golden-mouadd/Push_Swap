@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   reverserotate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:59:44 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:32:19 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:52:43 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void rra(t_stack **s)
 {

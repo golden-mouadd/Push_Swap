@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:05 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 12:30:12 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:52:46 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void    sa(t_stack **s)
 {

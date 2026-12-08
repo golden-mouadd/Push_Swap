@@ -4,7 +4,7 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS =  helpers1.c parsing.c parshelper.c spliting.c
+SRCS =  helpers1.c parsing.c parshelper.c spliting.c free.c
 
 OBJS = $(SRCS:.c=.o)
 
