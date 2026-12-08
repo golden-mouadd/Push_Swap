@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:24:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 13:21:55 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:51:00 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,13 @@ void pb(t_stack **s)
 }
 void pa(t_stack **s)
 {
-     if (!s || !*s || !(*s)->stackB)
-        return 
+    tt_list *tmp;
     
+     if (!s || !*s || !(*s)->stackB)
+        return ;
+    tmp = (*s)->stackB;
+    (*s)->stackB = (*s)->stackB->next;
+
+    tmp->next = (*s)->stackA;
+    (*s)->stackA = tmp;
 }

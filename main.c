@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 14:26:07 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:40:11 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static void	ft_print_stack(t_stack *n)
 tmp2 = n->stackB;
 while (tmp2)
 {
-    ft_printf("													stackB = %d\n", tmp2->content);
+    ft_printf("  				stackB = %d\n", tmp2->content);
     tmp2 = tmp2->next;
 }
 	
@@ -108,8 +108,7 @@ int	main(int ac, char **av)
 	size = stack_size(n->stackA);
 	if (bench == 1)
 		ft_handle_bench(n, size);
-	pb(&n);
-	pb(&n);
+	rra(&n);
 	ft_print_stack(n);
 	return (0);
 }

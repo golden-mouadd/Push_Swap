@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:17:27 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 11:59:06 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:57:29 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,28 @@ void    ra(t_stack **s)
 
     last->next = first;
     first->next = NULL;
+}
+void    rb(t_stack **s)
+{
+    tt_list *first;
+    tt_list *last;
+
+    if (!s || !*s ||!(*s)->stackB || !(*s)->stackB->next)
+        return ;
+        
+    first = (*s)->stackB;
+    
+ (*s)->stackB = first->next;
+
+      last = (*s)->stackB;
+    while (last->next)
+    last = last->next;
+
+    last->next = first;
+    first->next = NULL;
+}
+void rr(t_stack **s)
+{
+    ra(s);
+    rb(s);
 }

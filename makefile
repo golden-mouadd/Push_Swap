@@ -13,7 +13,7 @@ FT_PARSE_DIR    = ./parsing
 FT_PARSE        = $(FT_PARSE_DIR)/parsing.a
 			
 SRCS          = main.c disorder.c parsing.c helpers1.c spliting.c free.c pershelper.c \
-				rotate.c swap.c stack.c push.c
+				rotate.c swap.c stack.c push.c reverserotate.c
 
 OBJS          = $(SRCS:.c=.o)
 
