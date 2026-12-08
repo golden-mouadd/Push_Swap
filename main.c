@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:18:35 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 18:47:08 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static int	ft_check_options(int ac, char **av, int *bench,
 	return (i);
 }
 
-static void	ft_print_stack(t_stack *n)
+void	ft_print_stack(t_stack *n)
 {
 	tt_list	*tmp;
 	
@@ -107,7 +107,7 @@ int	main(int ac, char **av)
 	size = stack_size(n->stackA);
 	if (bench == 1)
 		ft_handle_bench(n, size);
-	rra(&n);
-	ft_print_stack(n);
+	simple(n);
+	// ft_print_stack(n);
 	return (0);
 }
