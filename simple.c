@@ -6,51 +6,62 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:26:15 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/09 17:12:40 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 19:11:24 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// typedef struct s_stack
-// {
-//     tt_list *stackA;
-//     tt_list *stackB;
-//     int size;
-// }   t_stack;
 
-void simple(t_stack **s)
+int	index_min(tt_list *s)
 {
-	int	smallest;
-	tt_list *tmp;
-	int	size;
+	tt_list	*tmp;
+	int		index;
+	int		min_index;
+	int		min;
 
-	if ((*s)->size == 1)
-		return ;
-	
-    size = (*s)->size;
-	while(size > 0)
-    {
-		tmp = (*s)->stackA;
-		smallest = INT_MAX;
-		while (tmp)
-		{
-			if(tmp->content < smallest)
-				smallest = tmp->content;
-			tmp = tmp->next;
-   		}
-		while((*s)->stackA->content != smallest)
-			ra(s);
-		pb(s);
-		size--;
-	}
-	tmp = (*s)->stackA;
-   	size = (*s)->size;
-	while(size > 0)
+	tmp = s;
+	if (!tmp)
+		return (-1);
+	index = 0;
+	min_index = 0;
+	min = tmp->content;
+	while (tmp)
 	{
-		pa(s);
-		size--;
+		if (tmp->content < min)
+		{
+			min = tmp->content;
+			min_index = index;
+		}
+		index++;
+		tmp = tmp->next;
 	}
-    ft_print_stack(*s);
-	return ;
+	return (min_index);
+}
+
+void	simple_sort(t_stack **s,int size)
+{
+	int	k;
+	if(disorder_count((*s)->stackA,size) == 0)
+		return;
+	
+	while ((*s)->stackA)
+	{
+		k = index_min((*s)->stackA);
+		if(k < (size/2))
+		{
+			while (k-- > 0)
+				ra(s);    
+			size--;
+		}
+		else if(k >= (size/2))
+		{
+			while(k++ < size)
+				rra(s);
+			size--;
+		}
+		pb(s);   
+	}
+	while ((*s)->stackB)
+		pa(s);
 }

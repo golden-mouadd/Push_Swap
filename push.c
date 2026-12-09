@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:24:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:15:49 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 19:12:27 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ void pb(t_stack **s)
 
     tmp->next = (*s)->stackB;
     (*s)->stackB = tmp;
-    
-    
+    count_op(*s, OP_PB);
+    ft_printf("pb\n");
 }
 void pa(t_stack **s)
 {
@@ -37,4 +37,6 @@ void pa(t_stack **s)
 
     tmp->next = (*s)->stackA;
     (*s)->stackA = tmp;
+    count_op(*s, OP_PA);
+    ft_printf("pa\n");
 }

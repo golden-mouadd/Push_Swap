@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:40:43 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 19:15:02 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,9 @@ tt_list *ft_create_list(char **arguments)
     tt_list *last;
     tt_list *new;
     int     j;
+    int index;
 
+    index = 0;
     j = 0;
     list = NULL;
     last = NULL;
@@ -72,9 +74,11 @@ tt_list *ft_create_list(char **arguments)
             return (free_list(list),free_split(arguments), NULL);
         }
         new->content = ft_atoi(arguments[j]);
+        new->index = index;
         new->next = NULL;
         ft_append(&list, &last, new);
         j++;
+        index++;
     }
     free_split(arguments);
     return (list);
@@ -99,6 +103,5 @@ t_stack *parsing(int ac, char **av)
     stack = stack_init(list);
     if(!stack)
         return NULL;
-    stack->size = len;
     return (stack);
 }
