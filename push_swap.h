@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 18:46:36 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 12:04:16 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,6 @@ void rr(t_stack **s);
 void rra(t_stack **s);
 void rrb(t_stack **s);
 void rrr(t_stack **s);
-void simple(t_stack *s);
+void simple(t_stack **s);
 void	ft_print_stack(t_stack *n);
 #endif

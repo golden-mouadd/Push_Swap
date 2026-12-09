@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:26:15 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/08 18:46:13 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 12:47:47 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,45 +19,44 @@
 //     int size;
 // }   t_stack;
 
-void simple(t_stack *s)
+void simple(t_stack **s)
 {
 	int	smallest;
-	t_stack *head;
+	tt_list *tmp;
 	int	size;
 
-	if (s->size == 1)
+	if ((*s)->size == 1)
 		return ;
-	head = s;
-    size = s->size;
+	tmp = (*s)->stackA;
+    size = (*s)->size;
 	while(size > 0)
     {
 		smallest = INT_MAX;
-		while (s->stackA)
+		while (tmp)
 		{
-			if(s->stackA->content < smallest)
-				smallest = s->stackA->content;
-			s->stackA = s->stackA->next;
+			if(tmp->content < smallest)
+				smallest = tmp->content;
+			tmp = tmp->next;
    		}
-		s = head;
-		while(s->stackA->content != smallest)
+		tmp = (*s)->stackA;
+		while(tmp->content != smallest)
 		{
-			if(disorder_count(s->stackA, s->size) == 0)
+			if(disorder_count(tmp, (*s)->size) == 0)
 			{
-				ft_print_stack(head);
+				tmp = (*s)->stackA;
+   				size = (*s)->size;
+				while(size > 0)
+				{
+					pa(s);
+					size--;
+				}
+        		ft_print_stack(*s);
         		return ;  
 			}
-			ra(&s);
+			ra(s);
 		}
-		pb(&s);
+		pb(s);
 		size--;
 	}
-	s = head;
-	while(s->size > 0)
-	{
-		pa(&s);
-		s->size--;
-	}
-	if(disorder_count(s->stackA, s->size) == 0)
-        ft_print_stack(head);
 	return ;
 }
