@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:40:23 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:36:34 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,19 +20,54 @@
 #include "./libft/libft.h"
 #include "./ft_printf/ft_printf.h"
 
+typedef enum e_operation
+{
+    OP_SA,
+    OP_SB,
+    OP_SS,
+    OP_PA,
+    OP_PB,
+    OP_RA,
+    OP_RB,
+    OP_RR,
+    OP_RRA,
+    OP_RRB,
+    OP_RRR
+}   t_operation;
+
+typedef struct s_stats
+{
+    int sa;
+    int sb;
+    int ss;
+    int pa;
+    int pb;
+    int ra;
+    int rb;
+    int rr;
+    int rra;
+    int rrb;
+    int rrr;
+    int total;
+}   t_stats;
+
+
 typedef struct   ss_list
 {
     int content;
     struct ss_list *next;
+    int index;
 }tt_list;
 
 typedef struct s_stack
 {
     tt_list *stackA;
     tt_list *stackB;
+    t_stats stats;
 }t_stack;
 
 
+void    count_op(t_stack *s, t_operation op);
 tt_list *parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
@@ -70,6 +105,8 @@ void rr(t_stack **s);
 void rra(t_stack **s);
 void rrb(t_stack **s);
 void rrr(t_stack **s);
+int index_min(tt_list *s);
+void	simple_sort(t_stack **s, int size);
 
 
 #endif

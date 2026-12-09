@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:31 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/08 18:16:17 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
  int ft_count_arguments(int ac, char **av)
 {
@@ -56,7 +56,9 @@ tt_list *ft_create_list(char **kk)
     tt_list *last;
     tt_list *new;
     int     j;
+    int index;
 
+    index = 0;
     j = 0;
     qq = NULL;
     last = NULL;
@@ -71,9 +73,11 @@ tt_list *ft_create_list(char **kk)
             return (free_list(qq),free_split(kk), NULL);
         }
         new->content = ft_atoi(kk[j]);
+        new->index = index;
         new->next = NULL;
         ft_append(&qq, &last, new);
         j++;
+        index++;
     }
     free_split(kk);
     return (qq);

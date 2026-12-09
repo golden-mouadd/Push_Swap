@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:24:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:42 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:33:41 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void pb(t_stack **s)
 {
@@ -23,8 +23,8 @@ void pb(t_stack **s)
 
     tmp->next = (*s)->stackB;
     (*s)->stackB = tmp;
-    
-    
+    count_op(*s, OP_PB);
+    ft_printf("pb\n");
 }
 void pa(t_stack **s)
 {
@@ -37,4 +37,6 @@ void pa(t_stack **s)
 
     tmp->next = (*s)->stackA;
     (*s)->stackA = tmp;
+    count_op(*s, OP_PA);
+    ft_printf("pa\n");
 }

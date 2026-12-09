@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:17:27 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:45 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/09 14:32:23 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void    ra(t_stack **s)
 {
@@ -30,6 +30,8 @@ void    ra(t_stack **s)
 
     last->next = first;
     first->next = NULL;
+    count_op(*s, OP_RA);
+    ft_printf("ra\n");
 }
 void    rb(t_stack **s)
 {
@@ -49,9 +51,13 @@ void    rb(t_stack **s)
 
     last->next = first;
     first->next = NULL;
+    count_op(*s, OP_RB);
+    ft_printf("rb\n");
 }
 void rr(t_stack **s)
 {
     ra(s);
     rb(s);
+    count_op(*s, OP_RR);
+    ft_printf("rr\n");
 }
