@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:19:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:15:30 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:45:44 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	ft_strcmp(char *s1, char *s2)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-void	ft_append(tt_list **head, tt_list **tail, tt_list *buf)
+void	ft_append(t_liste **head, t_liste **tail, t_liste *buf)
 {
 	if (!*head)
 		*head = buf;
@@ -65,9 +65,9 @@ char	**ft_free_all(char **copy, int j)
 
 char	**ft_spliit(char const *s)
 {
-	int i;
-	int j;
-	char **copy;
+	int		i;
+	int		j;
+	char	**copy;
 
 	if (!s)
 		return (NULL);

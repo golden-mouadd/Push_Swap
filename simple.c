@@ -5,17 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 17:26:15 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/09 19:11:24 by omejri           ###   ########.fr       */
+/*   Created: 2026/12/08 17:41:06 by mouabous          #+#    #+#             */
+/*   Updated: 2026/12/10 16:45:39 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
-int	index_min(tt_list *s)
+int	index_min(t_liste *s)
 {
-	tt_list	*tmp;
+	t_liste	*tmp;
 	int		index;
 	int		min_index;
 	int		min;
@@ -39,29 +38,35 @@ int	index_min(tt_list *s)
 	return (min_index);
 }
 
-void	simple_sort(t_stack **s,int size)
+static void	move_min(t_stack **s, int k, int size)
+{
+	if (k < size / 2)
+	{
+		while (k-- > 0)
+			ra(s);
+	}
+	else
+	{
+		while (k++ < size)
+			rra(s);
+	}
+}
+
+void	simple_sort(t_stack **s, int size)
 {
 	int	k;
-	if(disorder_count((*s)->stackA,size) == 0)
-		return;
-	
-	while ((*s)->stackA)
+
+	if (!s || !*s || disorder_count((*s)->stacka, size) == 0)
+		return ;
+	while ((*s)->stacka)
 	{
-		k = index_min((*s)->stackA);
-		if(k < (size/2))
-		{
-			while (k-- > 0)
-				ra(s);    
-			size--;
-		}
-		else if(k >= (size/2))
-		{
-			while(k++ < size)
-				rra(s);
-			size--;
-		}
-		pb(s);   
+		k = index_min((*s)->stacka);
+		if (k == -1)
+			return ;
+		move_min(s, k, size);
+		size--;
+		pb(s);
 	}
-	while ((*s)->stackB)
+	while ((*s)->stackb)
 		pa(s);
 }

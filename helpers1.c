@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:39 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:15:20 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:44:08 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ int	ft_check_int(long n)
 		return (-1);
 	return (1);
 }
+
 long	ft_atol(char *str)
 {
 	long	n;

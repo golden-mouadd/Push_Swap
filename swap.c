@@ -6,41 +6,58 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:05 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/09 19:12:42 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:45:59 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    sa(t_stack **s)
+static void	swap_b(t_stack *s)
 {
-    int     tmp;
+	int	tmp;
 
-    if (!s || !*s || !(*s)->stackA || !(*s)->stackA->next)
-        return ;
-    tmp = (*s)->stackA->content;
-    (*s)->stackA->content = (*s)->stackA->next->content;
-    (*s)->stackA->next->content = tmp;
-    count_op(*s, OP_SA);
-    ft_printf("sa\n");
+	if (!s->stackb || !s->stackb->next)
+		return ;
+	tmp = s->stackb->content;
+	s->stackb->content = s->stackb->next->content;
+	s->stackb->next->content = tmp;
 }
 
-void    sb(t_stack **s)
+static void	swap_a(t_stack *s)
 {
-    int     tmp;
+	int	tmp;
 
-    if (!s || !*s || !(*s)->stackA || !(*s)->stackA->next)
-        return ;
-    tmp = (*s)->stackB->content;
-    (*s)->stackB->content = (*s)->stackB->next->content;
-    (*s)->stackB->next->content = tmp;
-    count_op(*s, OP_SB);
-    ft_printf("sb\n");
+	if (!s->stacka || !s->stacka->next)
+		return ;
+	tmp = s->stacka->content;
+	s->stacka->content = s->stacka->next->content;
+	s->stacka->next->content = tmp;
 }
-void ss(t_stack **s)
+
+void	sa(t_stack **s)
 {
-    sa(s);
-    sb(s);
-    count_op(*s, OP_SS);
-    ft_printf("ss\n");
+	if (!s || !*s)
+		return ;
+	swap_a(*s);
+	count_op(*s, OP_SA);
+	ft_printf("sa\n");
+}
+
+void	sb(t_stack **s)
+{
+	if (!s || !*s)
+		return ;
+	swap_b(*s);
+	count_op(*s, OP_SB);
+	ft_printf("sb\n");
+}
+
+void	ss(t_stack **s)
+{
+	if (!s || !*s)
+		return ;
+	swap_a(*s);
+	swap_b(*s);
+	count_op(*s, OP_SS);
+	ft_printf("ss\n");
 }

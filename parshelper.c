@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:33:21 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 17:15:24 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:44:42 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int	is_dup(int *tab, int size)
 	}
 	return (1);
 }
+
 int	ft_check_number(char *str)
 {
 	int	j;
@@ -58,6 +59,7 @@ int	ft_check_number(char *str)
 		return (-1);
 	return (1);
 }
+
 int	argument_checker(int ac, char **av)
 {
 	int	i;
@@ -82,9 +84,10 @@ int	ft_count_words(char **kk)
 	return (i);
 }
 
-int	ft_checkdup(tt_list *head)
+int	ft_checkdup(t_liste *head)
 {
-	tt_list *tmp;
+	t_liste		*tmp;
+
 	while (head)
 	{
 		tmp = head->next;

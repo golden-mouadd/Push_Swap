@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/09 19:11:56 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:44:34 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,23 +78,32 @@ static int	ft_check_options(int ac, char **av, int *bench,int *strategy)
 // }
 static	void    print_bench(t_stack *s)
 {
-    ft_printf("Total operations: %d\n", s->stats.total);
-    ft_printf("sa: %d   ", s->stats.sa);
-    ft_printf("sb: %d	", s->stats.sb);
-    ft_printf("ss: %d\n", s->stats.ss);
-    ft_printf("pa: %d	", s->stats.pa);
-    ft_printf("pb: %d	", s->stats.pb);
-    ft_printf("ra: %d\n", s->stats.ra);
-    ft_printf("rb: %d	", s->stats.rb);
-    ft_printf("rr: %d	", s->stats.rr);
-    ft_printf("rra: %d\n", s->stats.rra);
-    ft_printf("rrb: %d	", s->stats.rrb);
-    ft_printf("rrr: %d	", s->stats.rrr);
+    ft_printf("\n	Total operations: %d\n\n", s->stats.total);
+    ft_printf("	sa: %d   ", s->stats.sa);
+    ft_printf("	sb: %d	", s->stats.sb);
+    ft_printf("	ss: %d\n", s->stats.ss);
+    ft_printf("	pa: %d	", s->stats.pa);
+    ft_printf("	pb: %d	", s->stats.pb);
+    ft_printf("	ra: %d\n", s->stats.ra);
+    ft_printf("	rb: %d	", s->stats.rb);
+    ft_printf("	rr: %d	", s->stats.rr);
+    ft_printf("	rra: %d\n", s->stats.rra);
+    ft_printf("	rrb: %d	", s->stats.rrb);
+    ft_printf("	rrr: %d	", s->stats.rrr);
 }
-static void	ft_handle_bench(t_stack *n, size_t size)
+static void	ft_handle_bench(t_stack *n,size_t strategy, int disorder)
 {
-	ft_printf("Disorder: %d%%\n", disorder_count(n->stackA, size));
+	ft_printf("\n	<()> Disorder: %d%% <()>\n\n", disorder);
+		if(strategy == 1)
+			ft_printf("	Strategy USED <<  SimPle >>\n");
+		if(strategy == 2)
+			ft_printf("	Strategy USED <<  MidUim >>\n");
+		if(strategy == 3)
+			ft_printf("	Strategy USED <<  ComPleX >>\n");
+		if(strategy == 4)
+			ft_printf("	Strategy USED <<  CommunStrategy : (AdaPDative) >>\n");			
 	print_bench(n);
+	ft_printf("	\n\033[1;32m		<<======OK======>>\033[0m\n");
 
 }
 
@@ -105,25 +114,21 @@ int	main(int ac, char **av)
 	int		strategy;
 	int		i;
 	size_t	size;
+	int disorder;
 
 	if (ac == 1)
 		return (0);
 	i = ft_check_options(ac, av, &bench, &strategy);
-	if (i == -1)
-	{
-		ft_printf("Error\n");
-		return (1);
-	}
-	n = stack_init(parsing(ac - i + 1, av + i - 1));
-	if (!n->stackA)
-	{
-		ft_printf("Error\n");
-		return (1);
-	}
-	size = stack_size(n->stackA);
-	ft_handle_bench(n,size);
-	simple_sort(&n,size);
+	if (i == -1)	
+		return (ft_printf(" Error\n\033[1;31m --;(KO);--\033[0m\n"), 1);;
+	n = stack_init(parsing(ac - i + 1, av + i - 1));	
+	if (!n->stacka)
+		return (ft_printf(" Error\n\033[1;31m--;(KO);--\033[0m\n"), 1);;
+	size = stack_size(n->stacka);
+	disorder = disorder_count(n->stacka,size);
+	if(strategy == 1)
+		simple_sort(&n,size);
 	if (bench == 1)
-		ft_handle_bench(n, size);
+		ft_handle_bench(n,strategy,disorder);
 	return (0);
 }
