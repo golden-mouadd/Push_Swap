@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers1.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:39 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/07 17:19:37 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 12:49:54 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ int	ft_check_int(long n)
 		return (-1);
 	return (1);
 }
+
 long	ft_atol(char *str)
 {
 	long	n;

@@ -6,37 +6,36 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:24:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/09 14:33:41 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:21:27 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void pb(t_stack **s)
+void	pb(t_stack **s)
 {
-    tt_list *tmp;
-    
-    if (!s || !*s || !(*s)->stackA)
-        return ;
-    tmp = (*s)->stackA;
-    (*s)->stackA = (*s)->stackA->next;
+	t_liste	*tmp;
 
-    tmp->next = (*s)->stackB;
-    (*s)->stackB = tmp;
-    count_op(*s, OP_PB);
-    ft_printf("pb\n");
+	if (!s || !*s || !(*s)->stacka)
+		return ;
+	tmp = (*s)->stacka;
+	(*s)->stacka = (*s)->stacka->next;
+	tmp->next = (*s)->stackb;
+	(*s)->stackb = tmp;
+	count_op(*s, OP_PB);
+	ft_printf("pb\n");
 }
-void pa(t_stack **s)
-{
-    tt_list *tmp;
-    
-     if (!s || !*s || !(*s)->stackB)
-        return ;
-    tmp = (*s)->stackB;
-    (*s)->stackB = (*s)->stackB->next;
 
-    tmp->next = (*s)->stackA;
-    (*s)->stackA = tmp;
-    count_op(*s, OP_PA);
-    ft_printf("pa\n");
+void	pa(t_stack **s)
+{
+	t_liste	*tmp;
+
+	if (!s || !*s || !(*s)->stackb)
+		return ;
+	tmp = (*s)->stackb;
+	(*s)->stackb = (*s)->stackb->next;
+	tmp->next = (*s)->stacka;
+	(*s)->stacka = tmp;
+	count_op(*s, OP_PA);
+	ft_printf("pa\n");
 }

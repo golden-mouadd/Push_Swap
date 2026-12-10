@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:54:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:56:04 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 12:56:44 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-size_t	stack_size(tt_list *stack)
+size_t	stack_size(t_liste *stack)
 {
 	size_t	i;
 
@@ -25,10 +25,10 @@ size_t	stack_size(tt_list *stack)
 	return (i);
 }
 
-size_t	mistake_counter(tt_list *stackA, size_t size)
+size_t	mistake_counter(t_liste *stackA, size_t size)
 {
-	tt_list	*start;
-	tt_list	*compared;
+	t_liste	*start;
+	t_liste	*compared;
 	size_t	mistake;
 	size_t	i;
 
@@ -62,7 +62,7 @@ size_t	total_pairs_counter(size_t size)
 	return (total_pairs);
 }
 
-int	disorder_count(tt_list *stackA, size_t size)
+int	disorder_count(t_liste *stackA, size_t size)
 {
 	size_t	mistake;
 	size_t	total_pairs;

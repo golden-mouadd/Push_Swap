@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:50:19 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/08 15:52:20 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:07:32 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,10 @@ void	free_split(char **kk)
 		free(kk[i++]);
 	free(kk);
 }
-void	free_list(tt_list *qq)
+
+void	free_list(t_liste *qq)
 {
-	tt_list	*tmp;
+	t_liste	*tmp;
 
 	tmp = qq;
 	while (tmp)
