@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/09 19:15:02 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:22:37 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,5 +103,6 @@ t_stack *parsing(int ac, char **av)
     stack = stack_init(list);
     if(!stack)
         return NULL;
+    stack->size = len;
     return (stack);
 }

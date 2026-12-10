@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/09 19:12:25 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/10 16:30:59 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ typedef struct   ss_list
     int content;
     struct ss_list *next;
     int index;
+    int rank;
 }tt_list;
 
 typedef struct s_stack
@@ -64,7 +65,8 @@ typedef struct s_stack
     tt_list *stackA;
     tt_list *stackB;
     t_stats stats;
-}t_stack;
+    int size;
+} t_stack;
 
 
 void    count_op(t_stack *s, t_operation op);
