@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:17:27 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 16:45:33 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/11 15:03:55 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ void	ra(t_stack **s)
 	if (!(*s)->stacka || !(*s)->stacka->next)
 		return ;
 	count_op(*s, OP_RA);
+	new_index(s);
 	ft_printf("ra\n");
 }
 
@@ -63,6 +64,7 @@ void	rb(t_stack **s)
 	if (!(*s)->stackb || !(*s)->stackb->next)
 		return ;
 	count_op(*s, OP_RB);
+	new_index(s);
 	ft_printf("rb\n");
 }
 
@@ -76,5 +78,6 @@ void	rr(t_stack **s)
 	rotate_a(*s);
 	rotate_b(*s);
 	count_op(*s, OP_RR);
+	new_index(s);
 	ft_printf("rr\n");
 }

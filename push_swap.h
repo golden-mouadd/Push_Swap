@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 16:45:03 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:36:56 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,18 +55,21 @@ typedef struct ss_list
 {
 	int				content;
 	struct ss_list	*next;
-	int				index;
+	unsigned int	index;
+    unsigned int    rank;
 }	t_liste;
 
 typedef struct s_stack
 {
-	t_liste	*stacka;
-	t_liste	*stackb;
-	t_stats	stats;
+	t_liste			*stacka;
+	t_liste			*stackb;
+	t_stats			stats;
+	unsigned int 	sizea;
+	unsigned int 	sizeb;
 }	t_stack;
 
 void	count_op(t_stack *s, t_operation op);
-t_liste	*parsing(int ac, char **av);
+t_stack	*parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
 int		ft_isspace(char c);
@@ -90,7 +93,7 @@ void	free_list(t_liste *qq);
 int		ft_strcmp(char *s1, char *s2);
 size_t	stack_size(t_liste *stack);
 void	sa(t_stack **stack_b);
-t_stack	*stack_init(t_liste *parsed);
+t_stack	*stack_init(t_liste *parsed,int len);
 void	sb(t_stack **s);
 void	ss(t_stack **s);
 void	pb(t_stack **s);
@@ -103,5 +106,8 @@ void	rrb(t_stack **s);
 void	rrr(t_stack **s);
 int		index_min(t_liste *s);
 void	simple_sort(t_stack **s, int size);
+void rank(t_stack **s);
+void new_index(t_stack **s);
+void medium_sort(t_stack **s);
 
 #endif

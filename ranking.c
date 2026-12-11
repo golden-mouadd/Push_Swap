@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 16:22:56 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/10 16:40:18 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:35:59 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,32 @@
 
 void rank(t_stack **s)
 {
-    tt_list *tmp;
+    t_liste *tmp;
     unsigned int rank;
-    unsigned int postition ;
-
-    tmp = (*s)->stackA;
-    rank = (*s)->size;
-    position = 0;
+    unsigned int position;
+    int number;
+    t_liste *tmp2;
     
-    while(tmp)
+    tmp2 = (*s)->stacka;
+    position = (*s)->sizea;
+    while(position > 0)
     {
-        tmp = (*s)->stackA
-        while()
+        while(tmp2)
         {
-            if(position == 0)
+            tmp = (*s)->stacka;
+            number = tmp2->content;
+            rank = 0;
+            while(tmp)
             {
-                break;
+                if(number > tmp->content)
+                    rank++;
+                tmp = tmp->next;
             }
-            position--;
+            tmp2->rank = rank;
+            tmp2 = tmp2->next;
         }
-        tmp = tmp->next;
+        position--;
     }
 }
+
+//  The rank of a number is the number of elements smaller  than it

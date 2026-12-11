@@ -6,11 +6,32 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:59:44 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 16:45:27 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:16:04 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void new_index(t_stack **s)
+{
+	int index = 0;
+	t_liste *tmp;
+	
+	tmp = (*s)->stacka;
+	while(tmp)
+	{
+		tmp->index = index;
+		index++;
+		tmp = tmp->next;
+	}
+	tmp = (*s)->stackb;
+	while(tmp)
+	{
+		tmp->index = index;
+		index++;
+		tmp = tmp->next;
+	}
+}
 
 void	rra(t_stack **s)
 {
@@ -28,6 +49,7 @@ void	rra(t_stack **s)
 	last->next = NULL;
 	count_op(*s, OP_RRA);
 	ft_printf("rra\n");
+	new_index(s);
 }
 
 void	rrb(t_stack **s)
@@ -46,6 +68,7 @@ void	rrb(t_stack **s)
 	last->next = NULL;
 	count_op(*s, OP_RRB);
 	ft_printf("rrb\n");
+	new_index(s);
 }
 
 static void	reverse_a(t_stack *s)
@@ -88,4 +111,5 @@ void	rrr(t_stack **s)
 	reverse_b(*s);
 	count_op(*s, OP_RRR);
 	ft_printf("rrr\n");
+	new_index(s);
 }

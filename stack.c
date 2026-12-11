@@ -6,13 +6,13 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:00:34 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 16:45:54 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:35:29 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*stack_init(t_liste *parsed)
+t_stack	*stack_init(t_liste *parsed,int len)
 {
 	t_stack	*stack;
 
@@ -33,5 +33,7 @@ t_stack	*stack_init(t_liste *parsed)
 	stack->stats.rrb = 0;
 	stack->stats.rrr = 0;
 	stack->stats.total = 0;
+	stack->sizea = len;
+	stack->sizeb = 0;
 	return (stack);
 }

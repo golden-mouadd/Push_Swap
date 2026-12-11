@@ -6,7 +6,7 @@
 /*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 16:44:34 by omejri           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:23:18 by omejri           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,32 +50,32 @@ static int	ft_check_options(int ac, char **av, int *bench,int *strategy)
 	return (i);
 }
 
-// static void	ft_print_stack(t_stack *n)
-// {
-// 	tt_list	*tmp;
+static void	ft_print_stack(t_stack *n)
+{
+	t_liste	*tmp;
 	
-// 	int		i;
+	int		i;
 
-// 	tmp = n->stackA;
-// 	i = 0;
-// 	while (tmp)
-// 	{
-// 		ft_printf("stackA[%d] = %d   <||>   \n", tmp->index, tmp->content);
-// 		tmp = tmp->next;
+	tmp = n->stacka;
+	i = 0;
+	while (tmp)
+	{
+		ft_printf("stackA[%d] = %d   <||>   \n", tmp->index, tmp->rank);
+		tmp = tmp->next;
 		
-// 		i++;
-// 	}
-// 	tt_list *tmp2;
-// i = 0;
-// tmp2 = n->stackB;
-// while (tmp2)
-// {
-//     ft_printf("  				stackB[%d] = %d\n",i, tmp2->content);
-//     tmp2 = tmp2->next;
-// 	i++;
-// }
-	
-// }
+		i++;
+	}
+	t_liste *tmp2;
+	i = 0;
+	tmp2 = n->stackb;
+	while (tmp2)
+	{
+    	ft_printf("  				stackB[%d] = %d\n",i, tmp2->rank);
+    	tmp2 = tmp2->next;
+		i++;
+	}
+
+}
 static	void    print_bench(t_stack *s)
 {
     ft_printf("\n	Total operations: %d\n\n", s->stats.total);
@@ -121,14 +121,19 @@ int	main(int ac, char **av)
 	i = ft_check_options(ac, av, &bench, &strategy);
 	if (i == -1)	
 		return (ft_printf(" Error\n\033[1;31m --;(KO);--\033[0m\n"), 1);;
-	n = stack_init(parsing(ac - i + 1, av + i - 1));	
+	n = parsing(ac - i + 1, av + i - 1);	
 	if (!n->stacka)
 		return (ft_printf(" Error\n\033[1;31m--;(KO);--\033[0m\n"), 1);;
 	size = stack_size(n->stacka);
 	disorder = disorder_count(n->stacka,size);
 	if(strategy == 1)
 		simple_sort(&n,size);
+	if(strategy == 2)
+		medium_sort(&n);
 	if (bench == 1)
 		ft_handle_bench(n,strategy,disorder);
+	rank(&n);
+	ft_print_stack(n);
+	ft_printf("%d",disorder_count(n->stacka,size));
 	return (0);
 }
