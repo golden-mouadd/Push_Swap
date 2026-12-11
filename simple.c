@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:41:06 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 16:07:48 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:33:08 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	index_min(t_liste *s)
 	return (min_index);
 }
 
-static void	move_min(t_stack **s, int k, int size)
+void	move_min(t_stack **s, int k, int size)
 {
 	if (k < size / 2)
 	{

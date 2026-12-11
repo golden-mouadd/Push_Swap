@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 13:13:55 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:04:13 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ typedef struct ss_list
 	int				content;
 	struct ss_list	*next;
 	int				index;
+	int rank;
 }	t_liste;
 
 typedef struct s_stack
@@ -65,6 +66,7 @@ typedef struct s_stack
 	t_stats	stats;
 }	t_stack;
 
+void	medium(t_stack **s, int size);
 void	count_op(t_stack *s, t_operation op);
 t_liste	*parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
@@ -103,5 +105,7 @@ void	rrb(t_stack **s);
 void	rrr(t_stack **s);
 int		index_min(t_liste *s);
 void	simple_sort(t_stack **s, int size);
+void	move_min(t_stack **s, int k, int size);
+void	ft_set_rank(t_liste *stack);
 
 #endif

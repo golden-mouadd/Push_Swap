@@ -6,11 +6,33 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 12:58:12 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:37:08 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	ft_set_rank(t_liste *stack)
+{
+	t_liste	*tmp;
+	t_liste	*current;
+	int		rank;
+
+	tmp = stack;
+	while (tmp)
+	{
+		rank = 0;
+		current = stack;
+		while (current)
+		{
+			if (current->content < tmp->content)
+				rank++;
+			current = current->next;
+		}
+		tmp->rank = rank;
+		tmp = tmp->next;
+	}
+}
 
 int	ft_count_arguments(int ac, char **av)
 {
@@ -72,10 +94,12 @@ t_liste	*ft_create_list(char **kk)
 			return (free_list(qq), free_split(kk), NULL);
 		new->content = ft_atoi(kk[j++]);
 		new->index = index++;
+		new->rank = 0;
 		new->next = NULL;
 		ft_append(&qq, &last, new);
 	}
 	free_split(kk);
+	ft_set_rank(qq);
 	return (qq);
 }
 
