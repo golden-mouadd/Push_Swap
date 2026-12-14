@@ -6,10 +6,13 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/14 21:14:33 by mouabous         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/08 17:18:35 by omejri           ###   ########.fr       */
+>>>>>>> refs/remotes/origin/main
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "push_swap.h"
 
@@ -95,6 +98,7 @@ int	main(int ac, char **av)
 	if (ac == 1)
 		return (0);
 	i = ft_check_options(ac, av, &bench, &strategy);
+<<<<<<< HEAD
 	if (i == -1)	
 		return (ft_printf(" Error\n\033[1;31m --;(KO);--\033[0m\n"), 1);
 	n = parsing(ac - i + 1, av + i - 1);	
@@ -110,6 +114,20 @@ int	main(int ac, char **av)
 		complex(&n,size);
 	else
 		adaptative_sort(&n,size);
+=======
+	if (i == -1)
+	{
+		ft_printf("Error\n");
+		return (1);
+	}
+	n = parsing(ac - i + 1, av + i - 1);
+	if (!n)
+	{
+		ft_printf("Error\n");
+		return (1);
+	}
+	size = stack_size(n->stackA);
+>>>>>>> refs/remotes/origin/main
 	if (bench == 1)
 		ft_handle_bench(n,strategy,disorder);
 	return (0);

@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: omejri <omejri@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/14 20:46:10 by mouabous         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/08 16:49:01 by omejri           ###   ########.fr       */
+>>>>>>> refs/remotes/origin/main
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +66,7 @@ typedef struct ss_list
 
 typedef struct s_stack
 {
+<<<<<<< HEAD
 	t_liste	*stacka;
 	t_liste	*stackb;
 	t_stats	stats;
@@ -75,6 +80,14 @@ int	ft_to_binary(int n, int max_bits);
 void	ft_convert_binary(t_liste *qq,int size);
 void	count_op(t_stack *s, t_operation op);
 t_stack	*parsing(int ac, char **av);
+=======
+    tt_list *stackA;
+    tt_list *stackB;
+    int size;
+}t_stack;
+
+t_stack *parsing(int ac, char **av);
+>>>>>>> refs/remotes/origin/main
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
 int		ft_isspace(char c);
@@ -120,6 +133,5 @@ unsigned int	ft_sqrt(unsigned int n);
 unsigned int	position(t_liste *l, unsigned int rank);
 void	repeat(t_stack **s, void (*f)(t_stack **), unsigned int n);
 void  adaptative_sort(t_stack **n,int size);
-
 
 #endif
