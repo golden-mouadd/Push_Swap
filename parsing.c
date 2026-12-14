@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/11 14:37:08 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:58:56 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,7 @@ char	**ft_collect_arguments(int ac, char **av, int len)
 	return (kk);
 }
 
+
 t_liste	*ft_create_list(char **kk)
 {
 	t_liste	*qq;
@@ -100,6 +101,8 @@ t_liste	*ft_create_list(char **kk)
 	}
 	free_split(kk);
 	ft_set_rank(qq);
+	j = stack_size(qq);
+	ft_convert_binary(qq,j);
 	return (qq);
 }
 

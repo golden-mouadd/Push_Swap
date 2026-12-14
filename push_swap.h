@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/11 14:04:13 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:08:19 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,8 @@ typedef struct ss_list
 	int				content;
 	struct ss_list	*next;
 	int				index;
-	int rank;
+	int 			binary;
+	int 			rank;
 }	t_liste;
 
 typedef struct s_stack
@@ -66,6 +67,10 @@ typedef struct s_stack
 	t_stats	stats;
 }	t_stack;
 
+void	complex(t_stack **s, int size);
+int	ft_max_bits(int max_rank);
+int	ft_to_binary(int n, int max_bits);
+void	ft_convert_binary(t_liste *qq,int size);
 void	medium(t_stack **s, int size);
 void	count_op(t_stack *s, t_operation op);
 t_liste	*parsing(int ac, char **av);
@@ -107,5 +112,6 @@ int		index_min(t_liste *s);
 void	simple_sort(t_stack **s, int size);
 void	move_min(t_stack **s, int k, int size);
 void	ft_set_rank(t_liste *stack);
+
 
 #endif

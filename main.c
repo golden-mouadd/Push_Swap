@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/11 13:56:48 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:20:27 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,8 @@ int	main(int ac, char **av)
 		simple_sort(&n,size);
 	if(strategy == 2)
 		medium(&n,size);
+	if(strategy == 3)
+		complex(&n,size);
 	if (bench == 1)
 		ft_handle_bench(n,strategy,disorder);
 	ft_printf("%d",disorder_count(n->stacka,size));
