@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/14 14:08:19 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:46:10 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,8 @@ typedef struct ss_list
 	int				content;
 	struct ss_list	*next;
 	int				index;
-	int 			binary;
-	int 			rank;
+	unsigned int 			binary;
+	unsigned int 			rank;
 }	t_liste;
 
 typedef struct s_stack
@@ -65,15 +65,16 @@ typedef struct s_stack
 	t_liste	*stacka;
 	t_liste	*stackb;
 	t_stats	stats;
+	unsigned int 	sizea;
+	unsigned int 	sizeb;
 }	t_stack;
 
 void	complex(t_stack **s, int size);
 int	ft_max_bits(int max_rank);
 int	ft_to_binary(int n, int max_bits);
 void	ft_convert_binary(t_liste *qq,int size);
-void	medium(t_stack **s, int size);
 void	count_op(t_stack *s, t_operation op);
-t_liste	*parsing(int ac, char **av);
+t_stack	*parsing(int ac, char **av);
 char	**ft_spliit(char const *s);
 size_t	ft_word_count(char const *s);
 int		ft_isspace(char c);
@@ -97,7 +98,7 @@ void	free_list(t_liste *qq);
 int		ft_strcmp(char *s1, char *s2);
 size_t	stack_size(t_liste *stack);
 void	sa(t_stack **stack_b);
-t_stack	*stack_init(t_liste *parsed);
+t_stack	*stack_init(t_liste *parsed,int len);
 void	sb(t_stack **s);
 void	ss(t_stack **s);
 void	pb(t_stack **s);
@@ -112,6 +113,13 @@ int		index_min(t_liste *s);
 void	simple_sort(t_stack **s, int size);
 void	move_min(t_stack **s, int k, int size);
 void	ft_set_rank(t_liste *stack);
+int		index_min(t_liste *s);
+void	simple_sort(t_stack **s, int size);
+void medium_sort(t_stack **s);
+unsigned int	ft_sqrt(unsigned int n);
+unsigned int	position(t_liste *l, unsigned int rank);
+void	repeat(t_stack **s, void (*f)(t_stack **), unsigned int n);
+void  adaptative_sort(t_stack **n,int size);
 
 
 #endif

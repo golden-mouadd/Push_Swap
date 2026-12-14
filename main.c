@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/13 11:20:27 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/14 21:14:33 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static int	ft_check_options(int ac, char **av, int *bench,int *strategy)
 		else if (!ft_strcmp(av[i], "--simple")
 			|| !ft_strcmp(av[i], "--medium")
 			|| !ft_strcmp(av[i], "--complex")
-			|| !ft_strcmp(av[i], "--adaptive"))
+			|| !ft_strcmp(av[i], "--adaptative"))
 		{
 			if (*strategy != 0)
 				return (-1);
@@ -51,32 +51,6 @@ static int	ft_check_options(int ac, char **av, int *bench,int *strategy)
 	return (i);
 }
 
-// static void	ft_print_stack(t_stack *n)
-// {
-// 	tt_list	*tmp;
-	
-// 	int		i;
-
-// 	tmp = n->stackA;
-// 	i = 0;
-// 	while (tmp)
-// 	{
-// 		ft_printf("stackA[%d] = %d   <||>   \n", tmp->index, tmp->content);
-// 		tmp = tmp->next;
-		
-// 		i++;
-// 	}
-// 	tt_list *tmp2;
-// i = 0;
-// tmp2 = n->stackB;
-// while (tmp2)
-// {
-//     ft_printf("  				stackB[%d] = %d\n",i, tmp2->content);
-//     tmp2 = tmp2->next;
-// 	i++;
-// }
-	
-// }
 static	void    print_bench(t_stack *s)
 {
     ft_printf("[bench]:Total operations: %d\n", s->stats.total);
@@ -92,6 +66,7 @@ static	void    print_bench(t_stack *s)
     ft_printf("[bench]:rrb: %d	", s->stats.rrb);
     ft_printf("	rrr: %d	", s->stats.rrr);
 }
+
 static void	ft_handle_bench(t_stack *n,size_t strategy, int disorder)
 {
 	ft_printf("[bench]:<()> Disorder: %d%% <()>\n", disorder);
@@ -121,20 +96,21 @@ int	main(int ac, char **av)
 		return (0);
 	i = ft_check_options(ac, av, &bench, &strategy);
 	if (i == -1)	
-		return (ft_printf(" Error\n\033[1;31m --;(KO);--\033[0m\n"), 1);;
-	n = stack_init(parsing(ac - i + 1, av + i - 1));	
-	if (!n->stacka)
-		return (ft_printf(" Error\n\033[1;31m--;(KO);--\033[0m\n"), 1);;
+		return (ft_printf(" Error\n\033[1;31m --;(KO);--\033[0m\n"), 1);
+	n = parsing(ac - i + 1, av + i - 1);	
+	if (!n || !n->stacka)
+		return (ft_printf(" Error\n\033[1;31m--;(KO);--\033[0m\n"), 1);
 	size = stack_size(n->stacka);
 	disorder = disorder_count(n->stacka,size);
 	if(strategy == 1)
 		simple_sort(&n,size);
 	if(strategy == 2)
-		medium(&n,size);
+		medium_sort(&n);
 	if(strategy == 3)
 		complex(&n,size);
+	else
+		adaptative_sort(&n,size);
 	if (bench == 1)
 		ft_handle_bench(n,strategy,disorder);
-	ft_printf("%d",disorder_count(n->stacka,size));
 	return (0);
 }

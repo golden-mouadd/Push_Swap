@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:24:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 13:21:27 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:24:03 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ void	pb(t_stack **s)
 
 	if (!s || !*s || !(*s)->stacka)
 		return ;
+	(*s)->sizea--;
+	(*s)->sizeb++;
 	tmp = (*s)->stacka;
 	(*s)->stacka = (*s)->stacka->next;
 	tmp->next = (*s)->stackb;
@@ -32,6 +34,8 @@ void	pa(t_stack **s)
 
 	if (!s || !*s || !(*s)->stackb)
 		return ;
+	(*s)->sizea++;
+	(*s)->sizeb--;
 	tmp = (*s)->stackb;
 	(*s)->stackb = (*s)->stackb->next;
 	tmp->next = (*s)->stacka;

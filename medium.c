@@ -5,99 +5,87 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 18:16:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/12 18:16:25 by mouabous         ###   ########.fr       */
+/*   Created: 2026/12/08 17:28:59 by omejri            #+#    #+#             */
+/*   Updated: 2026/12/14 19:56:19 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ft_sqrt(int n)
+static unsigned int	nearest(t_stack *s, unsigned int chunk, unsigned int sqrt)
 {
-	int	i;
+	t_liste			*tmp;
+	unsigned int	i;
+	unsigned int	cost;
+	unsigned int	best;
+	unsigned int	best_cost;
 
+	tmp = s->stacka;
+	best = s->sizea;
+	best_cost = s->sizea;
 	i = 0;
-	while (i * i < n)
-		i++;
-	return (i);
-}
-
-static int	index_max(t_liste *stack)
-{
-	t_liste	*tmp;
-	int		max;
-	int		pos;
-	int		max_pos;
-
-	if (!stack)
-		return (-1);
-	tmp = stack;
-	max = tmp->rank;
-	pos = 0;
-	max_pos = 0;
 	while (tmp)
 	{
-		if (tmp->rank > max)
+		cost = i;
+		if (s->sizea - i < i)
+			cost = s->sizea - i;
+		if (tmp->rank / sqrt == chunk && cost < best_cost)
 		{
-			max = tmp->rank;
-			max_pos = pos;
+			best = i;
+			best_cost = cost;
 		}
-		pos++;
 		tmp = tmp->next;
+		i++;
 	}
-	return (max_pos);
-}
-static void	push_chunks(t_stack **s, int chunk)
-{
-	int		scanned;
-	int		a_size;
-	int		start;
-	int		end;
-
-	start = 0;
-	end = chunk;
-	while ((*s)->stacka)
-	{
-		scanned = 0;
-		a_size = stack_size((*s)->stacka);
-		while (scanned++ < a_size)
-		{
-			if ((*s)->stacka->rank < end)
-			{
-				pb(s);
-				if ((*s)->stackb->rank < start + chunk / 2)
-					rb(s);
-			}
-			else
-				ra(s);
-		}
-		start = end;
-		end += chunk;
-	}
+	return (best);
 }
 
-void	medium(t_stack **s, int size)
+static void	push_chunk(t_stack **s, unsigned int chunk, unsigned int sqrt)
 {
-	int	pos;
-	int	b_size;
+	unsigned int	rank;
 
-	if (!s || !*s || disorder_count((*s)->stacka, size) == 0)
-		return ;
-	push_chunks(s, ft_sqrt(size));
-	while ((*s)->stackb)
+	rank = nearest(*s, chunk, sqrt);
+	while (rank < (*s)->sizea)
 	{
-		pos = index_max((*s)->stackb);
-		b_size = stack_size((*s)->stackb);
-		if (pos <= b_size / 2)
-		{
-			while (pos-- > 0)
-				rb(s);
-		}
+		if (rank <= (*s)->sizea - rank)
+			repeat(s, ra, rank);
 		else
-		{
-			while (pos++ < b_size)
-				rrb(s);
-		}
+			repeat(s, rra, (*s)->sizea - rank);
+		pb(s);
+		if ((*s)->stackb->rank % sqrt < sqrt / 2 && (*s)->sizeb > 1)
+			rb(s);
+		rank = nearest(*s, chunk, sqrt);
+	}
+}
+
+static void	pull_back(t_stack **s)
+{
+	unsigned int	rank;
+	unsigned int	pos;
+	rank = (*s)->sizeb;
+	while (rank > 0)
+	{
+		rank--;
+		pos = position((*s)->stackb, rank);
+		if (pos <= (*s)->sizeb - pos)
+			repeat(s, rb, pos);
+		else
+			repeat(s, rrb, (*s)->sizeb - pos);
 		pa(s);
 	}
+}
+
+void	medium_sort(t_stack **s)
+{
+	unsigned int	sqrt;
+	unsigned int	chunk;
+
+	sqrt = ft_sqrt((*s)->sizea);
+	chunk = 0;
+	while ((*s)->sizea > 0)
+	{
+		push_chunk(s, chunk, sqrt);
+		chunk++;
+	}
+	pull_back(s);
 }
