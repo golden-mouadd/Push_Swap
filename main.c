@@ -6,18 +6,25 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 13:56:45 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:02:40 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	ft_free_all_stack(t_stack *n)
+{
+	free_list(n->stacka);
+	free_list(n->stackb);
+	free(n);
+}
 
 static void	ft_run_sort(t_stack **n, int strategy, size_t size)
 {
 	if (strategy == 1)
 		simple_sort(n, size);
 	else if (strategy == 2)
-		medium_sort(n);
+		medium_sort(n, size);
 	else if (strategy == 3)
 		complex(n, size);
 	else
@@ -54,5 +61,6 @@ int	main(int ac, char **av)
 	if (strategy == 0)
 		strategy = 4;
 	ft_process(n, bench, strategy);
+	ft_free_all_stack(n);
 	return (0);
 }

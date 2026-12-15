@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 14:44:46 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:14:03 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,9 @@ t_stack	*parsing(int ac, char **av)
 	if (!kk)
 		return (NULL);
 	qq = ft_create_list(kk);
-	if (ft_checkdup(qq) == -1)
+	if (!qq)
 		return (NULL);
+	if (ft_checkdup(qq) == -1)
+		return (free_list(qq), NULL);
 	return (stack_init(qq, len));
 }

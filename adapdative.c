@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 20:30:07 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 15:02:40 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:03:11 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@ void	adaptative_sort(t_stack **n, int size)
 	float	disorder;
 
 	disorder = disorder_count((*n)->stacka, size);
-	disorder = disorder / 1000;
+	disorder = disorder / 100;
 	if (disorder < 0.2)
 		simple_sort(n, size);
 	else if (disorder < 0.5 && disorder >= 0.2)
-		medium_sort(n);
+		medium_sort(n, size);
 	else if (disorder >= 0.5)
 		complex(n, size);
 }

@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 14:46:25 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:03:01 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,12 +112,13 @@ int				index_min(t_liste *s);
 void			simple_sort(t_stack **s, int size);
 void			move_min(t_stack **s, int k, int size);
 void			ft_set_rank(t_liste *stack);
-void			medium_sort(t_stack **s);
+void			medium_sort(t_stack **s, int size);
 void			adaptative_sort(t_stack **n, int size);
 unsigned int	ft_sqrt(unsigned int n);
 unsigned int	position(t_liste *l, unsigned int rank);
 void			repeat(t_stack **s, void (*f)(t_stack **), unsigned int n);
 void			ft_handle_bench(t_stack *n, int strategy, int disorder);
 int				ft_check_options(int ac, char **av, int *bench, int *strategy);
+void			small_in_simple(t_stack **s);
 
 #endif

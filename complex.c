@@ -6,13 +6,27 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:47:50 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 14:36:52 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:14:19 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	complex(t_stack **s, int size)
+static void	lili(t_stack **s, int size)
+{
+	if (size == 2)
+	{
+		ra(s);
+		return ;
+	}
+	if (size == 3)
+	{
+		small_in_simple(s);
+		return ;
+	}
+}
+
+static void	radix_loop(t_stack **s, int size)
 {
 	t_liste	*tmp;
 	int		max;
@@ -38,4 +52,14 @@ void	complex(t_stack **s, int size)
 		l = l * 10;
 		i++;
 	}
+}
+
+void	complex(t_stack **s, int size)
+{
+	if (size == 2 || size == 3)
+	{
+		lili(s, size);
+		return ;
+	}
+	radix_loop(s, size);
 }

@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:41:06 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 14:49:12 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:57:02 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	move_min(t_stack **s, int k, int size)
 	}
 }
 
-static void	small_in_simple(t_stack **s)
+void	small_in_simple(t_stack **s)
 {
 	int	a;
 	int	b;
@@ -85,7 +85,12 @@ void	simple_sort(t_stack **s, int size)
 
 	if (!s || !*s || disorder_count((*s)->stacka, size) == 0)
 		return ;
-	if (size < 4)
+	if (size == 2)
+	{
+		ra(s);
+		return ;
+	}
+	if (size == 3)
 	{
 		small_in_simple(s);
 		return ;

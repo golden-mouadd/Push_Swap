@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:28:59 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/15 14:39:34 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:02:31 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,11 +76,21 @@ static void	pull_back(t_stack **s)
 	}
 }
 
-void	medium_sort(t_stack **s)
+void	medium_sort(t_stack **s, int size)
 {
 	unsigned int	sqrt;
 	unsigned int	chunk;
 
+	if (size == 2)
+	{
+		ra(s);
+		return ;
+	}
+	if (size == 3)
+	{
+		small_in_simple(s);
+		return ;
+	}
 	sqrt = ft_sqrt((*s)->sizea);
 	chunk = 0;
 	while ((*s)->sizea > 0)
