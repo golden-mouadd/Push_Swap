@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/14 20:46:10 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:46:25 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
 # include <limits.h>
 # include "./libft/libft.h"
 # include "./ft_printf/ft_printf.h"
@@ -56,70 +55,69 @@ typedef struct ss_list
 	int				content;
 	struct ss_list	*next;
 	int				index;
-	unsigned int 			binary;
-	unsigned int 			rank;
+	unsigned int	binary;
+	unsigned int	rank;
 }	t_liste;
 
 typedef struct s_stack
 {
-	t_liste	*stacka;
-	t_liste	*stackb;
-	t_stats	stats;
-	unsigned int 	sizea;
-	unsigned int 	sizeb;
+	t_liste			*stacka;
+	t_liste			*stackb;
+	t_stats			stats;
+	unsigned int	sizea;
+	unsigned int	sizeb;
 }	t_stack;
 
-void	complex(t_stack **s, int size);
-int	ft_max_bits(int max_rank);
-int	ft_to_binary(int n, int max_bits);
-void	ft_convert_binary(t_liste *qq,int size);
-void	count_op(t_stack *s, t_operation op);
-t_stack	*parsing(int ac, char **av);
-char	**ft_spliit(char const *s);
-size_t	ft_word_count(char const *s);
-int		ft_isspace(char c);
-size_t	ft_word_len(char const *s, int i);
-int		argument_checker(int ac, char **av);
-int		ft_count_words(char **kk);
-int		disorder_count(t_liste *stackA, size_t size);
-int		ft_count_arguments(int ac, char **av);
-char	**ft_collect_arguments(int ac, char **av, int len);
-t_liste	*ft_create_list(char **kk);
-int		is_dup(int *tab, int size);
-int		ft_check_number(char *str);
-char	**ft_free_all(char **copy, int j);
-char	*ft_alloc_word(char const *s, int *i);
-int		ft_check_int(long n);
-long	ft_atol(char *str);
-int		ft_checkdup(t_liste *head);
-void	ft_append(t_liste **head, t_liste **tail, t_liste *buf);
-void	free_split(char **kk);
-void	free_list(t_liste *qq);
-int		ft_strcmp(char *s1, char *s2);
-size_t	stack_size(t_liste *stack);
-void	sa(t_stack **stack_b);
-t_stack	*stack_init(t_liste *parsed,int len);
-void	sb(t_stack **s);
-void	ss(t_stack **s);
-void	pb(t_stack **s);
-void	pa(t_stack **s);
-void	rb(t_stack **s);
-void	ra(t_stack **s);
-void	rr(t_stack **s);
-void	rra(t_stack **s);
-void	rrb(t_stack **s);
-void	rrr(t_stack **s);
-int		index_min(t_liste *s);
-void	simple_sort(t_stack **s, int size);
-void	move_min(t_stack **s, int k, int size);
-void	ft_set_rank(t_liste *stack);
-int		index_min(t_liste *s);
-void	simple_sort(t_stack **s, int size);
-void medium_sort(t_stack **s);
+void			complex(t_stack **s, int size);
+int				ft_max_bits(int max_rank);
+int				ft_to_binary(int n, int max_bits);
+void			ft_convert_binary(t_liste *qq, int size);
+void			count_op(t_stack *s, t_operation op);
+t_stack			*parsing(int ac, char **av);
+char			**ft_spliit(char const *s);
+size_t			ft_word_count(char const *s);
+int				ft_isspace(char c);
+size_t			ft_word_len(char const *s, int i);
+int				argument_checker(int ac, char **av);
+int				ft_count_words(char **kk);
+int				disorder_count(t_liste *stack_a, size_t size);
+int				ft_count_arguments(int ac, char **av);
+char			**ft_collect_arguments(int ac, char **av, int len);
+t_liste			*ft_create_list(char **kk);
+int				is_dup(int *tab, int size);
+int				ft_check_number(char *str);
+char			**ft_free_all(char **copy, int j);
+char			*ft_alloc_word(char const *s, int *i);
+int				ft_check_int(long n);
+long			ft_atol(char *str);
+int				ft_checkdup(t_liste *head);
+void			ft_append(t_liste **head, t_liste **tail, t_liste *buf);
+void			free_split(char **kk);
+void			free_list(t_liste *qq);
+int				ft_strcmp(char *s1, char *s2);
+size_t			stack_size(t_liste *stack);
+t_stack			*stack_init(t_liste *parsed, int len);
+void			sa(t_stack **s);
+void			sb(t_stack **s);
+void			ss(t_stack **s);
+void			pa(t_stack **s);
+void			pb(t_stack **s);
+void			ra(t_stack **s);
+void			rb(t_stack **s);
+void			rr(t_stack **s);
+void			rra(t_stack **s);
+void			rrb(t_stack **s);
+void			rrr(t_stack **s);
+int				index_min(t_liste *s);
+void			simple_sort(t_stack **s, int size);
+void			move_min(t_stack **s, int k, int size);
+void			ft_set_rank(t_liste *stack);
+void			medium_sort(t_stack **s);
+void			adaptative_sort(t_stack **n, int size);
 unsigned int	ft_sqrt(unsigned int n);
 unsigned int	position(t_liste *l, unsigned int rank);
-void	repeat(t_stack **s, void (*f)(t_stack **), unsigned int n);
-void  adaptative_sort(t_stack **n,int size);
-
+void			repeat(t_stack **s, void (*f)(t_stack **), unsigned int n);
+void			ft_handle_bench(t_stack *n, int strategy, int disorder);
+int				ft_check_options(int ac, char **av, int *bench, int *strategy);
 
 #endif

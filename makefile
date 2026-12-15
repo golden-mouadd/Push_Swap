@@ -11,7 +11,7 @@ FT_PRINTF     = $(FT_PRINTF_DIR)/libftprintf.a
 
 SRCS          = main.c disorder.c parsing.c helpers1.c spliting.c free.c parshelper.c \
 				rotate.c swap.c stack.c push.c reverserotate.c simple.c counter.c \
-				medium.c complex.c medium_helper.c adapdative.c
+				medium.c complex.c medium_helper.c adapdative.c bench.c helpmain.c
 
 OBJS          = $(SRCS:.c=.o)
 

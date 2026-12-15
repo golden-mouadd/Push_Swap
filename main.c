@@ -6,81 +6,34 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/14 21:14:33 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:56:45 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
 
-static int	ft_check_options(int ac, char **av, int *bench,int *strategy)
+static void	ft_run_sort(t_stack **n, int strategy, size_t size)
 {
-	int	i;
-
-	i = 1;
-	*bench = 0;
-	*strategy = 0;
-	while (i < ac)
-	{
-		if (!ft_strcmp(av[i], "--bench"))
-		{
-			if (*bench == 1)
-				return (-1);
-			*bench = 1;
-		}
-		else if (!ft_strcmp(av[i], "--simple")
-			|| !ft_strcmp(av[i], "--medium")
-			|| !ft_strcmp(av[i], "--complex")
-			|| !ft_strcmp(av[i], "--adaptative"))
-		{
-			if (*strategy != 0)
-				return (-1);
-			if (!ft_strcmp(av[i], "--simple"))
-				*strategy = 1;
-			else if (!ft_strcmp(av[i], "--medium"))
-				*strategy = 2;
-			else if (!ft_strcmp(av[i], "--complex"))
-				*strategy = 3;
-			else
-				*strategy = 4;
-		}
-		else
-			break ;
-		i++;
-	}
-	return (i);
+	if (strategy == 1)
+		simple_sort(n, size);
+	else if (strategy == 2)
+		medium_sort(n);
+	else if (strategy == 3)
+		complex(n, size);
+	else
+		adaptative_sort(n, size);
 }
 
-static	void    print_bench(t_stack *s)
+static void	ft_process(t_stack *n, int bench, int strategy)
 {
-    ft_printf("[bench]:Total operations: %d\n", s->stats.total);
-    ft_printf("[bench]:sa: %d   ", s->stats.sa);
-    ft_printf("	sb: %d	", s->stats.sb);
-    ft_printf("	ss: %d\n", s->stats.ss);
-    ft_printf("[bench]:pa: %d	", s->stats.pa);
-    ft_printf("	pb: %d	", s->stats.pb);
-    ft_printf("	ra: %d\n", s->stats.ra);
-    ft_printf("[bench]:rb: %d	", s->stats.rb);
-    ft_printf("	rr: %d	", s->stats.rr);
-    ft_printf("	rra: %d\n", s->stats.rra);
-    ft_printf("[bench]:rrb: %d	", s->stats.rrb);
-    ft_printf("	rrr: %d	", s->stats.rrr);
-}
+	size_t	size;
+	int		disorder;
 
-static void	ft_handle_bench(t_stack *n,size_t strategy, int disorder)
-{
-	ft_printf("[bench]:<()> Disorder: %d%% <()>\n", disorder);
-		if(strategy == 1)
-			ft_printf("[bench]:Strategy USED <<  SimPle >>  \\ O(n²) \n");
-		if(strategy == 2)
-			ft_printf("[bench]:Strategy USED <<  MidUim >>  \\ O(n√n) \n");
-		if(strategy == 3)
-			ft_printf("[bench]:Strategy USED <<  ComPleX >>  \\ O(nlog n) \n");
-		if(strategy == 4)
-			ft_printf("[bench]:Strategy USED <<  CommunStrategy : (AdaPDative) >>\n");			
-	print_bench(n);
-	ft_printf("	\n\033[1;32m		<<======OK======>>\033[0m\n");
-
+	size = stack_size(n->stacka);
+	disorder = disorder_count(n->stacka, size);
+	ft_run_sort(&n, strategy, size);
+	if (bench == 1)
+		ft_handle_bench(n, strategy, disorder);
 }
 
 int	main(int ac, char **av)
@@ -89,28 +42,17 @@ int	main(int ac, char **av)
 	int		bench;
 	int		strategy;
 	int		i;
-	size_t	size;
-	int disorder;
 
 	if (ac == 1)
 		return (0);
 	i = ft_check_options(ac, av, &bench, &strategy);
-	if (i == -1)	
-		return (ft_printf(" Error\n\033[1;31m --;(KO);--\033[0m\n"), 1);
-	n = parsing(ac - i + 1, av + i - 1);	
+	if (i == -1)
+		return (ft_printf(" Error\n"), 1);
+	n = parsing(ac - i + 1, av + i - 1);
 	if (!n || !n->stacka)
-		return (ft_printf(" Error\n\033[1;31m--;(KO);--\033[0m\n"), 1);
-	size = stack_size(n->stacka);
-	disorder = disorder_count(n->stacka,size);
-	if(strategy == 1)
-		simple_sort(&n,size);
-	if(strategy == 2)
-		medium_sort(&n);
-	if(strategy == 3)
-		complex(&n,size);
-	else
-		adaptative_sort(&n,size);
-	if (bench == 1)
-		ft_handle_bench(n,strategy,disorder);
+		return (ft_printf(" Error\n"), 1);
+	if (strategy == 0)
+		strategy = 4;
+	ft_process(n, bench, strategy);
 	return (0);
 }

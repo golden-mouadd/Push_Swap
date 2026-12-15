@@ -6,13 +6,13 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 11:00:34 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/14 20:11:47 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:49:36 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*stack_init(t_liste *parsed,int len)
+t_stack	*stack_init(t_liste *parsed, int len)
 {
 	t_stack	*stack;
 

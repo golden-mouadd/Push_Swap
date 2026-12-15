@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:29:12 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/13 11:12:00 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:37:29 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void	count_op(t_stack *s, t_operation op)
 		s->stats.rrr++;
 	s->stats.total++;
 }
+
 int	ft_max_bits(int max_rank)
 {
 	int	bits;
@@ -50,6 +51,7 @@ int	ft_max_bits(int max_rank)
 	}
 	return (bits);
 }
+
 int	ft_to_binary(int n, int max_bits)
 {
 	int	binary;
@@ -68,6 +70,7 @@ int	ft_to_binary(int n, int max_bits)
 	}
 	return (binary);
 }
+
 void	ft_convert_binary(t_liste *qq, int size)
 {
 	t_liste	*tmp;

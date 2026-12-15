@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:28:59 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/14 19:56:19 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:39:34 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ static void	pull_back(t_stack **s)
 {
 	unsigned int	rank;
 	unsigned int	pos;
+
 	rank = (*s)->sizeb;
 	while (rank > 0)
 	{
