@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:17:27 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 13:21:01 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:47:25 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	ra(t_stack **s)
 	if (!(*s)->stacka || !(*s)->stacka->next)
 		return ;
 	count_op(*s, OP_RA);
-	ft_printf("ra\n");
+	write(1, "ra\n", 3);
 }
 
 void	rb(t_stack **s)
@@ -63,7 +63,7 @@ void	rb(t_stack **s)
 	if (!(*s)->stackb || !(*s)->stackb->next)
 		return ;
 	count_op(*s, OP_RB);
-	ft_printf("rb\n");
+	write(1, "rb\n", 3);
 }
 
 void	rr(t_stack **s)
@@ -76,5 +76,5 @@ void	rr(t_stack **s)
 	rotate_a(*s);
 	rotate_b(*s);
 	count_op(*s, OP_RR);
-	ft_printf("rr\n");
+	write(1, "rr\n", 3);
 }

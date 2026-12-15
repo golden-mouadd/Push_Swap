@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:05 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/11 09:49:08 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:46:42 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	sa(t_stack **s)
 		return ;
 	swap_a(*s);
 	count_op(*s, OP_SA);
-	ft_printf("sa\n");
+	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack **s)
@@ -49,7 +49,7 @@ void	sb(t_stack **s)
 		return ;
 	swap_b(*s);
 	count_op(*s, OP_SB);
-	ft_printf("sb\n");
+	write(1, "sb\n", 3);
 }
 
 void	ss(t_stack **s)
@@ -59,5 +59,5 @@ void	ss(t_stack **s)
 	swap_a(*s);
 	swap_b(*s);
 	count_op(*s, OP_SS);
-	ft_printf("ss\n");
+	write(1, "ss\n", 3);
 }

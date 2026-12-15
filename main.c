@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:47:35 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 18:02:40 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:40:14 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,10 @@ int	main(int ac, char **av)
 		return (0);
 	i = ft_check_options(ac, av, &bench, &strategy);
 	if (i == -1)
-		return (ft_printf(" Error\n"), 1);
+		return (write(2, "Error", 5), 1);
 	n = parsing(ac - i + 1, av + i - 1);
 	if (!n || !n->stacka)
-		return (ft_printf(" Error\n"), 1);
+		return (write(2, "Error", 5), 1);
 	if (strategy == 0)
 		strategy = 4;
 	ft_process(n, bench, strategy);
