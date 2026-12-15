@@ -9,7 +9,7 @@ LIBFT         = $(LIBFT_DIR)/libft.a
 
 SRCS          = main.c disorder.c parsing.c helpers1.c spliting.c free.c parshelper.c \
 				rotate.c swap.c stack.c push.c reverserotate.c simple.c counter.c \
-				medium.c complex.c medium_helper.c adapdative.c bench.c helpmain.c
+				medium.c complex.c medium_helper.c adapdative.c bench.c helpmain.c nn.c \
 
 OBJS          = $(SRCS:.c=.o)
 

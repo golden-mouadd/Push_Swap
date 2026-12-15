@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:57:53 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 19:51:52 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:09:19 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,5 +119,6 @@ void			repeat(t_stack **s, void (*f)(t_stack **), unsigned int n);
 void			ft_handle_bench(t_stack *n, int strategy, int disorder);
 int				ft_check_options(int ac, char **av, int *bench, int *strategy);
 void			small_in_simple(t_stack **s);
+void			sort_five(t_stack **s, int size);
 
 #endif

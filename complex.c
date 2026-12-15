@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:47:50 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 18:14:19 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/15 20:15:20 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,16 @@ static void	radix_loop(t_stack **s, int size)
 
 void	complex(t_stack **s, int size)
 {
-	if (size == 2 || size == 3)
+	if (!s || !*s || size <= 1)
+		return ;
+	if (size <= 3)
 	{
 		lili(s, size);
+		return ;
+	}
+	if (size <= 5)
+	{
+		sort_five(s, size);
 		return ;
 	}
 	radix_loop(s, size);
