@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:41:06 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 20:08:37 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:09:27 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	simple_sort(t_stack **s, int size)
 {
 	int	k;
 
-	if (!s || !*s || disorder_count((*s)->stacka, size) == 0)
+	if (!s || !*s)
 		return ;
 	if (size <= 5)
 	{
