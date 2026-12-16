@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:05:39 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/10 12:49:54 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:20:01 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,10 @@ long	ft_atol(char *str)
 		str++;
 	}
 	while (*str)
+	{
 		n = n * 10 + (*str++ - '0');
+		if (n > (long)INT_MAX + 1)
+			break ;
+	}
 	return (n * sign);
 }

@@ -6,6 +6,18 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
+/*   Updated: 2026/12/16 14:19:29 by mouabous         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 22:14:43 by mouabous          #+#    #+#             */
 /*   Updated: 2026/12/15 17:14:03 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
@@ -51,7 +63,7 @@ char	**ft_collect_arguments(int ac, char **av, int len)
 	{
 		tmp = ft_spliit(av[i++]);
 		if (!tmp)
-			return (free(kk), NULL);
+			return (kk[j] = NULL, free_split(kk), NULL);
 		k = 0;
 		while (tmp[k])
 			kk[j++] = tmp[k++];
@@ -109,6 +121,7 @@ t_stack	*parsing(int ac, char **av)
 	int		len;
 	char	**kk;
 	t_liste	*qq;
+	t_stack	*stack;
 
 	if (argument_checker(ac, av) == -1)
 		return (NULL);
@@ -121,5 +134,8 @@ t_stack	*parsing(int ac, char **av)
 		return (NULL);
 	if (ft_checkdup(qq) == -1)
 		return (free_list(qq), NULL);
-	return (stack_init(qq, len));
+	stack = stack_init(qq, len);
+	if (!stack)
+		free_list(qq);
+	return (stack);
 }
