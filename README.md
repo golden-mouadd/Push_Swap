@@ -73,7 +73,7 @@ Each value is replaced by its rank (0 to n-1). With k = ⌊√n⌋, ranks are gr
  
 Upper bound:
  
-- While collecting one chunk, the searched part of `a` is one arc that grows at both ends. Extending it costs at most n rotations. Each time the search switches ends, the distance crossed at least doubles, so switching costs at most 2n. One chunk is therefore O(n), and all chunks are O(n√n).
+- While collecting one chunk, the searched part of `a` is one arc that shrinks. Reducing it costs at most n rotations. One chunk is therefore O(n), and all chunks are O(n√n).
 - In `b`, the elements of the current chunk are next to each other around the current position, so each one is at most about k rotations away: O(n√n).
  
 Total: **O(n√n)**.
