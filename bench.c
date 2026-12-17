@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:55:34 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/17 00:12:52 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:31:34 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	print_bench(t_stack *s)
 	write(2, "\n", 1);
 }
 
-static void	ft_print_strategy(int strategy)
+static void	ft_print_strategy(int strategy, int disorder)
 {
 	char	*str;
 
@@ -47,8 +47,12 @@ static void	ft_print_strategy(int strategy)
 		str = "[bench]:Strategy USED <<  MediUm >>  \\ O(n√n)\n";
 	else if (strategy == 3)
 		str = "[bench]:Strategy USED <<  ComPleX >>  \\ O(nlog n)\n";
+	else if (strategy == 4 && disorder < 2000)
+		str = "[bench]:Strategy USED << AdaPtIve >> \\ O(n²)\n";
+	else if (strategy == 4 && disorder < 5000)
+		str = "[bench]:Strategy USED << AdaPtIve >> \\ O(n√n)\n";
 	else if (strategy == 4)
-		str = "[bench]:Strategy USED <<  CommunStrategy : (AdaPtIve) >>\n";
+		str = "[bench]:Strategy USED << AdaPtIve >> \\ O(nlog n)\n";
 	write(2, str, ft_strlen(str));
 }
 
@@ -60,6 +64,6 @@ void	ft_handle_bench(t_stack *n, int strategy, int disorder)
 		write(2, "0", 1);
 	ft_putnbr_fd(disorder % 100, 2);
 	write(2, "% <()>\n", 7);
-	ft_print_strategy(strategy);
+	ft_print_strategy(strategy, disorder);
 	print_bench(n);
 }

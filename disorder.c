@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:54:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/17 00:17:39 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:31:45 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,4 +68,3 @@ int	disorder_count(t_liste *stack, size_t size)
 		return (0);
 	return (mistake_counter(stack, size) * 10000 / total_pairs_counter(size));
 }
-
