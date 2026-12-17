@@ -6,13 +6,13 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:17:27 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 19:47:25 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:21:35 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	rotate_a(t_stack *s)
+void	rotate_a(t_stack *s)
 {
 	t_liste	*first;
 	t_liste	*last;
@@ -28,7 +28,7 @@ static void	rotate_a(t_stack *s)
 	first->next = NULL;
 }
 
-static void	rotate_b(t_stack *s)
+void	rotate_b(t_stack *s)
 {
 	t_liste	*first;
 	t_liste	*last;

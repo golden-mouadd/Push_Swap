@@ -6,13 +6,13 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:17:05 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 19:46:42 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:22:12 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	swap_b(t_stack *s)
+void	swap_b(t_stack *s)
 {
 	int	tmp;
 
@@ -23,7 +23,7 @@ static void	swap_b(t_stack *s)
 	s->stackb->next->content = tmp;
 }
 
-static void	swap_a(t_stack *s)
+void	swap_a(t_stack *s)
 {
 	int	tmp;
 

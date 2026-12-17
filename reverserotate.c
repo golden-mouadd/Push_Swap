@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:59:44 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 19:48:15 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:23:20 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	rrb(t_stack **s)
 	write(1, "rrb\n", 4);
 }
 
-static void	reverse_a(t_stack *s)
+void	reverse_a(t_stack *s)
 {
 	t_liste	*last;
 	t_liste	*first;
@@ -64,7 +64,7 @@ static void	reverse_a(t_stack *s)
 	last->next = NULL;
 }
 
-static void	reverse_b(t_stack *s)
+void	reverse_b(t_stack *s)
 {
 	t_liste	*last;
 	t_liste	*first;

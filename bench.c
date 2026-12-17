@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:55:34 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/15 14:35:50 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:12:52 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,11 @@ static void	ft_print_strategy(int strategy)
 
 void	ft_handle_bench(t_stack *n, int strategy, int disorder)
 {
-	ft_bench_val("[bench]:<()> Disorder: ", disorder);
+	ft_bench_val("[bench]:<()> Disorder: ", disorder / 100);
+	write(2, ".", 1);
+	if (disorder % 100 < 10)
+		write(2, "0", 1);
+	ft_putnbr_fd(disorder % 100, 2);
 	write(2, "% <()>\n", 7);
 	ft_print_strategy(strategy);
 	print_bench(n);

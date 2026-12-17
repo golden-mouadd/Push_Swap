@@ -6,7 +6,7 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:54:56 by mouabous          #+#    #+#             */
-/*   Updated: 2026/12/14 20:36:27 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:17:39 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,16 +62,10 @@ size_t	total_pairs_counter(size_t size)
 	return (total_pairs);
 }
 
-int	disorder_count(t_liste *stackA, size_t size)
+int	disorder_count(t_liste *stack, size_t size)
 {
-	size_t	mistake;
-	size_t	total_pairs;
-	int		disorder;
-
 	if (size <= 1)
 		return (0);
-	mistake = mistake_counter(stackA, size);
-	total_pairs = total_pairs_counter(size);
-	disorder = (mistake * 100) / total_pairs;
-	return (disorder);
+	return (mistake_counter(stack, size) * 10000 / total_pairs_counter(size));
 }
+
