@@ -6,53 +6,40 @@
 /*   By: mouabous <mouabous@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:28:59 by omejri            #+#    #+#             */
-/*   Updated: 2026/12/15 20:10:02 by mouabous         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:12:45 by mouabous         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static unsigned int	nearest(t_stack *s, unsigned int chunk, unsigned int sqrt)
+static unsigned int	nearest(t_stack *s, unsigned int chunk,
+		unsigned int sqrt)
 {
 	t_liste			*tmp;
 	unsigned int	i;
-	unsigned int	cost;
-	unsigned int	best;
-	unsigned int	best_cost;
 
 	tmp = s->stacka;
-	best = s->sizea;
-	best_cost = s->sizea;
 	i = 0;
-	while (tmp)
+	while (tmp && tmp->rank / sqrt != chunk)
 	{
-		cost = i;
-		if (s->sizea - i < i)
-			cost = s->sizea - i;
-		if (tmp->rank / sqrt == chunk && cost < best_cost)
-		{
-			best = i;
-			best_cost = cost;
-		}
 		tmp = tmp->next;
 		i++;
 	}
-	return (best);
+	return (i);
 }
 
-static void	push_chunk(t_stack **s, unsigned int chunk, unsigned int sqrt)
+static void	push_chunk(t_stack **s, unsigned int chunk,
+		unsigned int sqrt)
 {
 	unsigned int	rank;
 
 	rank = nearest(*s, chunk, sqrt);
 	while (rank < (*s)->sizea)
 	{
-		if (rank <= (*s)->sizea - rank)
-			repeat(s, ra, rank);
-		else
-			repeat(s, rra, (*s)->sizea - rank);
+		repeat(s, ra, rank);
 		pb(s);
-		if ((*s)->stackb->rank % sqrt < sqrt / 2 && (*s)->sizeb > 1)
+		if ((*s)->stackb->rank % sqrt < sqrt / 2
+			&& (*s)->sizeb > 1)
 			rb(s);
 		rank = nearest(*s, chunk, sqrt);
 	}
